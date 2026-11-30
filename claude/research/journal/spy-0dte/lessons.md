@@ -390,3 +390,26 @@ Early close (13:00 ET): no entries after 09:15 PT and flat by 09:45 PT. Both wer
 **Non-rule fix:** `notify.py` printed a string `factors` letter by letter in the trade 1 fill NTFY ("t, r, e, n, d, …"). It now prints strings as given.
 
 **For Kevin: standing early-close rule?** Today's limits (no entries after 09:15 PT, flat by 09:45 PT) came from a supervisor note, not the playbook. A standing rule would make this automatic. Suggested wording: "On NYSE 13:00 ET early-close days, no entries after 09:15 PT and flat by 09:45 PT." The next early close is 12-24. Kevin decides; it is not added here.
+
+## 2026-11-30 — 1 trade, −$18 — playbook v10, no rule change
+
+Robinhood cross-check (759470560): 1 round trip (QQQ 663C buy 0.53, market sell 0.35) plus the cancelled 0.30 stop_market. P&L history −$18, matches the journal. Flat. Account $1,154.29.
+
+**Trade 1: QQQ 663C, 1x, 0.53 → 0.35, −$18. Grade B (rules followed, setup failed).**
+- Score 5/6, T3 (cap $32). Factors: trend, structure, key level, volume (95k vs 59.8k), time. Breadth scored false honestly (SPY 733.36 just under its 733.47 HOD).
+- Stop: structural at QQQ 658.15 → option stop 0.30 via delta 0.199 (risk $23 ≤ $32). Premium $53, well under 30%.
+- Right: the v7 structural-close exit fired on the 16:22Z close 658.09; resting stop cancel confirmed before the market sell. Sold 0.35, $5 better than the 0.30 option stop.
+- Wrong: premium 0.53 above the 0.35-0.45 guide (third day running). The exit NTFY was journaled unsent and resent 4 min later.
+- Outcome: break failed within 4 minutes; option never closed above entry.
+
+**Pattern (3 trades, 2 days):** all three score-5 breakouts with one missed factor (volume ×2 on 11-27, breadth today) failed within 4 minutes. Too few to reweight a factor or raise the bar; keep counting. If it reaches ~6 with the same result, consider requiring all of volume + breadth on a first HOD break.
+
+**Skips:** 4 size-0 skips (SPY 724P T3 $33-34 > $32; SPY 735C T1; SPY 736/737C T1 no in-band delta; QQQ 664C T2 $21 > $19). All correct — no delta dropping, no stop tightening.
+
+**1DTE shadow (Section 11):** 1 pair. QQQ 12-01 667C twin −$27 (fits T3) vs live −$18. Twin never closed above entry.
+- **Running tally: 11 pairs. Live +$259 vs twin (fits only) +$75.** Phase B test not met.
+
+**Low-delta paper test:** 1 entry, fit. SPY 722P d0.127 0.41 → 0.22, −$19 (stopped before the 10-min time stop).
+- **Running tally: 25 entries, 6 fit, net −$12 on the fits.**
+
+**Rule change by the review:** none (single trade; evidence too thin).
