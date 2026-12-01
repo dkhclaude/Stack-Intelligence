@@ -99,7 +99,8 @@ with this doc when a version bump changes a number.
 
 ## 9. Monitoring
 
-- Check every 1 minute near a breakout or with an open position near a stop/target, every 2 minutes otherwise.
+- Check every 2 minutes, including near a breakout; every 1 minute only while a position is open (Kevin, 2026-12-01,
+  to cut usage cost; he will decide when to return to 1-minute checks).
   Use `send_later` to wake the session between turns.
 - Message Kevin on every fill, exit or stop move via NTFY. Stay silent otherwise.
 

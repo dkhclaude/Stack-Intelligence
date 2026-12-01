@@ -64,9 +64,9 @@ TRADING (playbook v11 = the original v1 system, restored by Kevin 2026-12-01):
 - **One trader only:** never spawn agents or sessions that place orders.
 
 MONITORING:
-- Between checks use mcp__claude-code-remote__send_later. **06:45-09:30 PT: every 1 minute, no matter how
-  quiet the tape** (Kevin, 11-17). 09:30-10:15: 1 minute near a breakout or with an open position, 2 minutes
-  otherwise. With an open position: always 1 minute.
+- Between checks use mcp__claude-code-remote__send_later. **Every 2 minutes from 06:45 to 10:15 PT, including near
+  a breakout** (Kevin, 12-01: 1-minute checks cost ~$10/weekday and are only worth it while the system is securing
+  profits; he will decide when to go back). **1 minute only while a position is open.** Never shorter.
 - On each check read ALL 1-minute bars since the previous check, not just the latest, so a trigger that fired
   between checks is still caught inside the $0.40 chase limit.
 - Keep each check lean: only the bars since the last check plus what you need.
