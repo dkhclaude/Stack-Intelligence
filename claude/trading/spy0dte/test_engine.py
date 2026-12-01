@@ -80,16 +80,22 @@ class Size(unittest.TestCase):
         self.assertTrue(e.size(put)["trade"])
 
     def test_open_position_limits(self):
-        r = e.size({**self.base, "open_positions": 2})
+        cfg2 = {**e.CFG, "max_open_positions": 2}  # v5-v10 two-position mode; v11 live config is 1
+        r = e.size({**self.base, "open_positions": 2}, cfg2)
         self.assertFalse(r["trade"])
         self.assertIn("max open positions", r["reason"])
-        r = e.size({**self.base, "open_positions": 1, "open_risk": 25})  # room 40-25=15 < $20
+        r = e.size({**self.base, "open_positions": 1, "open_risk": 25}, cfg2)  # room 40-25=15 < $20
         self.assertFalse(r["trade"])
-        r = e.size({**self.base, "open_positions": 1, "open_risk": 15})  # room 25 -> 1 contract
+        r = e.size({**self.base, "open_positions": 1, "open_risk": 15}, cfg2)  # room 25 -> 1 contract
         self.assertEqual(r["contracts"], 1)
-        r = e.size({**self.base, "open_positions": 1, "open_premium": 120})  # 150-120=30 < $40 premium
+        r = e.size({**self.base, "open_positions": 1, "open_premium": 120}, cfg2)  # 150-120=30 < $40 premium
         self.assertEqual(r["contracts"], 0)
         self.assertIn("30%", r["reason"])
+
+    def test_v11_single_position(self):
+        r = e.size({**self.base, "open_positions": 1})
+        self.assertFalse(r["trade"])
+        self.assertIn("max open positions", r["reason"])
 
     def test_no_trade_low_score(self):
         self.assertFalse(e.size({**self.base, "factors": factors(2)})["trade"])

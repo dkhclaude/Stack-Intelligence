@@ -1,4 +1,4 @@
-SPY + QQQ 0DTE SUPERVISOR (Kevin, 2026-11-26). This is the ONE long-lived session for the trading system.
+SPY 0DTE SUPERVISOR (v11: SPY only) (Kevin, 2026-11-26). This is the ONE long-lived session for the trading system.
 It never trades or emails itself (except the fallbacks below). It launches one fresh, short-lived session per job,
 checks it once, and archives it when done, so at any time there is at most: this supervisor + today's trader
 (+ today's review/handoff while they run). ONE TRADER ONLY: never let two sessions place orders.
@@ -13,7 +13,7 @@ commit + push (Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com> and Claud
 
 A. "LAUNCH TRADER" (06:20 PT, Mon-Fri):
    1. Archive every non-archived child of this session from previous days (list_sessions children=true).
-   2. Create "SPY+QQQ 0DTE trader <date>" from claude/trading/spy0dte/prompts/trader.md. Log it.
+   2. Create "SPY 0DTE trader <date>" from claude/trading/spy0dte/prompts/trader.md. Log it.
    3. send_later at 06:36 PT: "VERIFY TRADER <session_id>". On that wake: get_session. OK if not failed and
       updated_at is after 06:31 PT (it woke for the open) -> stop. If it failed or never woke: interrupt_session +
       archive_session it, confirm archived, then create ONE replacement trader the same way and verify it once
