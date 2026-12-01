@@ -413,3 +413,38 @@ Robinhood cross-check (759470560): 1 round trip (QQQ 663C buy 0.53, market sell 
 - **Running tally: 25 entries, 6 fit, net −$12 on the fits.**
 
 **Rule change by the review:** none (single trade; evidence too thin).
+
+## 2026-12-01 — 3 trades, −$44 — traded on playbook v10; no rule change by the review (Kevin wrote v11 today)
+
+Robinhood cross-check (759470560): 3 round trips plus 1 unfilled entry (741C 0.52 limit, cancelled) and 1 cancelled stop (0.28). P&L history −23 / −11 / −10 = −$44, matches the journal. Flat, no open positions. Account $1,110.14.
+
+**Trade 1: SPY 742C, 1x, 0.44 → 0.21, −$23. Grade B (rules followed, setup failed).**
+- Score 5/6, T3 (cap $32). Factors: trend, structure, key level, breadth, time. Volume false.
+- Stop: structural at 736.88 (below the flag), converted at delta 0.184 → 0.21. Risk $23, under $32. Premium 0.44 is inside the 0.35-0.45 guide.
+- Outcome: SPY made its high (738.57) one minute after entry and reversed. The option peaked at +20%, short of the +30% breakeven step. The resting stop filled at 0.21.
+
+**Trade 2: SPY 741C, 1x, 0.43 → 0.32, −$11. Grade B− (rules followed, slow exit).**
+- Score 5/6, T3. Factors: trend, structure, key level, breadth, time. Volume false.
+- Setup: pullback held above the 9EMA (5m). Stop at 738.13 → 0.28, risk $15.
+- Right: the structural-close exit fired. The trader cancelled the stop, confirmed the cancel, then sold at market, 0.32, $4 better than the 0.28 stop.
+- Wrong: the 16:30 close broke the level, but the sell came at 16:34, about 3.5 minutes late on a 1-minute check cadence.
+- Outcome: the option never traded above entry.
+
+**Trade 3: SPY 741C, 1x, 0.31 → 0.21, −$10. Grade B− (rules followed; marginal setup in chop).**
+- Score 5/6, sized T1 because of 2 straight losses (cap $12). Factors: trend, structure, key level, breadth, volume. Time scored false honestly (09:54 PT).
+- Stop at 738.70 → 0.22, risk $9. That fit the T1 cap and the $17 left before the daily loss limit.
+- Right: the trader waited until the breakout held for 2 bars at 1.6-2.2x volume, after skipping 7 earlier failed or low-volume breaks.
+- Wrong: this was the fourth attempt at the 739 high on a range day (SPY 736.5-739.6). The 0.4-point stop was within noise. Premium 0.31 was below the 0.35-0.45 guide.
+- Outcome: stopped at 0.21. The halt at 18:00Z, with $7 room left, was correct.
+
+**Skips:** 10 skips and 1 unfilled entry, all consistent with the playbook. 7 were failed-hold or low-volume breaks; the others were breadth, no strike fit, and structure broken.
+
+**Pattern:** score-5 breakouts missing one factor have now failed within minutes in 6 of 6 trades (11-27 ×2, 11-30, 12-01 ×3). The 11-30 review set "about 6" as the point to consider a rule. That point is reached, but it is not acted on today: Kevin reset the playbook to v1 today (v11, effective 12-02). Changing it on its first day would override his decision and mix two changes into the first v11 results. Flagged for Kevin; recheck after about 5 v11 trading days.
+
+**1DTE shadow (Section 11, v10, last day):** 1 pair. SPY 12-02 745C twin −$24 (fits T3) vs live −$23. Stopped in the first bar.
+- **Final tally: 12 pairs. Live +$236 vs twin (fits only) +$51.** Phase B test never met. v11 retires the test.
+
+**Low-delta paper test (last day):** 1 entry (QQQ 673C, delta 0.13), sized 0 because risk was $33 vs the $32 cap. A forced 1 contract would have lost $26.
+- **Final tally: 26 entries, 6 fit, −$12 net on the fits.** v11 retires the test.
+
+**Rule change by the review:** none. Kevin's v11 (full revert to v1) is today's change.
