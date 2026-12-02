@@ -99,7 +99,7 @@ as backup. Compute VWAP from the session's bars if no indicator is available.
 python3 claude/trading/spy0dte/notify.py fill '{"symbol":"SPY 11/09 603C","side":"buy","qty":1,"price":0.41,
   "score":5,"tier":"T3","max_risk":25,"factors":["trend","structure","key_level","volume","time"],
   "stop":0.25,"stop_basis":"below flag low 600.55 via delta 0.21"}'
-python3 claude/trading/spy0dte/notify.py stop '{"symbol":"...","old_stop":0.25,"new_stop":0.41,"rule":"peak +30% -> BE","mark":0.55,"peak":0.56}'
+python3 claude/trading/spy0dte/notify.py stop '{"symbol":"...","old_stop":0.25,"new_stop":0.41,"rule":"peak +20% -> BE","mark":0.55,"peak":0.56}'
 python3 claude/trading/spy0dte/notify.py exit '{"symbol":"...","qty":1,"price":0.62,"pnl":21,"reason":"2 lower 1m highs","day_pnl":21}'
 ```
 

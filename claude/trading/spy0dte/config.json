@@ -54,7 +54,7 @@
   "flat_by_pt": "12:30",
   "ladder": [
     {
-      "peak_gain": 0.3,
+      "peak_gain": 0.2,
       "lock_gain": 0.0
     },
     {

@@ -24,7 +24,7 @@ Last updated: 2026-11-18 (from the playbook spec; pending Kevin's confirmation o
 - **Stop:** structural, below the flag low or higher low (above the lower high for puts) + $0.05, converted to
   an option stop_market price with delta. v7: exit at once if a 1-minute underlying close goes through the
   structural level.
-- **Exit:** ladder: +30% → breakeven, +50% → lock +25%, +80% → lock +40%, ≥+100% → trail 75% of the peak.
+- **Exit:** ladder: +20% → breakeven (Kevin, 2026-12-02), +50% → lock +25%, +80% → lock +40%, ≥+100% → trail 75% of the peak.
   Early exit on 2 lower 1-min highs (calls), a 5-min close through the 9-EMA, or a 25% give-back of the peak gain within 3 min.
   Out by 10:30 PT, flat by 12:30 PT, never held overnight.
 

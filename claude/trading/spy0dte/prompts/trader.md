@@ -53,7 +53,7 @@ TRADING (playbook v11 = the original v1 system, restored by Kevin 2026-12-01):
   the new stop. If a stop move is rejected because the quote is already through it, treat that as a stop hit and close.
 - **Exit ladder (v1):**
   - With 2+ contracts, sell half at +50%.
-  - Peak +30% -> stop to breakeven.
+  - Peak +20% -> stop to breakeven (Kevin 12-02; was +30%).
   - Peak +50% -> lock +25%.
   - Peak +80% -> lock +40%.
   - Peak +100% or more -> trail at 75% of the peak.

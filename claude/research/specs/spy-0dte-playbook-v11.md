@@ -90,7 +90,7 @@ with this doc when a version bump changes a number.
 
 - With 2+ contracts (T3/T4): sell half at +50%, trail the rest.
 - Stop ladder on the option mark (gain = mark / entry - 1, using the peak mark):
-  - peak +30% -> stop to breakeven
+  - peak +20% -> stop to breakeven (Kevin, 2026-12-02; v1 used +30%)
   - peak +50% -> stop locks +25%
   - peak +80% -> stop locks +40%
   - peak +100% or more -> trail at 75% of peak mark, raised in steps of >= $0.03
@@ -113,6 +113,10 @@ Scheduled task "SPY playbook daily review" (weekdays 13:23 PT) grades each trade
 per day as a new version of this doc. It never changes tier dollar amounts.
 
 ## Changelog
+
+- **v11 amendments (Kevin, 2026-12-01/02), applied in place:** checks every 2 minutes (1 minute with an open
+  position) to cut cost; no-chase limit $0.60; breakeven step at peak +20% instead of +30%, "until we start locking
+  in profits again" (12-01 trade 1 peaked at +20% and still lost $23). Kevin decides when any of these change back.
 
 - **v11 (2026-12-01, Kevin): full revert to v1.** Kevin: "It's time to go back to the very first system of inception."
   Evidence: v1-v7 (2026-11-10 to 11-20) netted +$437 on 18 exits (10 wins). v8-v10 (11-23 to 12-01) netted -$180
