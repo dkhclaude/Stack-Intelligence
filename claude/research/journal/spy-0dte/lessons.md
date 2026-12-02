@@ -448,3 +448,36 @@ Robinhood cross-check (759470560): 3 round trips plus 1 unfilled entry (741C 0.5
 - **Final tally: 26 entries, 6 fit, −$12 net on the fits.** v11 retires the test.
 
 **Rule change by the review:** none. Kevin's v11 (full revert to v1) is today's change.
+
+## 2026-12-02 — 4 trades, −$3 — playbook v11 (first day), no rule change
+
+Robinhood cross-check (759470560): 4 round trips, 4 cancelled/filled stops, all agentic. P&L history +11 / 0 / −4 / −10 = −$3, matches the journal. Flat, no open orders. Account $1,106.94.
+
+**Trade 1: SPY 744C, 1x, 0.42 → 0.53, +$11. Grade A−.**
+- Score 5/6 (missed volume), sized T1 ($10) because 12-01 closed on a 3-loss streak (v11: streak never resets). Correct.
+- Stop at 0.35 (below the 739.98 higher low, delta 0.18). Risk $7 ≤ $10. Premium 0.42 is inside the 0.35-0.45 guide.
+- Right: early take-profit on 2 lower 1m highs after the session high. Stop cancel confirmed before the sell.
+
+**Trade 2: SPY 734P, 1x, 0.42 → 0.42, $0. Grade A (rules followed, scratch).**
+- Score 5/6 T3 (missed key_level). Bear flag / VWAP loss. Stop 739.30 → 0.19, risk $23 ≤ $25.
+- Peak +27% → stop to breakeven per the v11 +20% step; filled at 0.42 on the bounce off 736.75. The new +20% step turned a likely loss into a scratch.
+- Minor: the fill NTFY showed "max risk $?" / "stop ?" placeholders.
+
+**Trade 3: SPY 742C, 1x, 0.34 → 0.30, −$4. Grade B (rules followed; check cadence cost the gain).**
+- Score 4/6 T2 (missed volume and time, scored honestly at 09:44 PT). Stop 739.85 → 0.19, risk $15 = cap.
+- Peak +44% on a 17:44-45 spike, then a full reversal between 1-minute checks. By the 17:46 check the bid (0.30) was already below breakeven. Sold at the bid after cancel-confirm.
+- Lesson: a ladder that moves only at checks cannot protect a spike that reverses within 2 minutes.
+
+**Trade 4: SPY 743C, 1x, 0.23 → 0.13, −$10. Grade C+ (off-spec exit; marginal setup).**
+- Score 4/6 T2 (missed key_level and time). Stop 740.20 → 0.10, risk $13 ≤ $15.
+- Wrong: this was the third push into the 740.8-741.2 zone, which had rejected twice. Premium 0.23 was well below the 0.35-0.45 guide.
+- Wrong: the exit came on a 1m close below 740.20, the structural-close exit that v11 removed (config `structural_close_exit: false`). v11 calls for the resting 0.10 option stop. The deviation was cheaper by $3 this time, but it is still off-spec.
+- Right: the trader stood down at 18:07Z after 2 straight losses, with no qualifying setup pending.
+
+**Skips:** 1 size-0 skip (741C, $23 > $15 T2 cap). Correct, with no stop tightening.
+
+**Pattern:** missing-one-factor breakouts are now 6 of 6 losses before v11. Today trades 2 (missed key_level) and 4 (missed key_level/time) were not wins: one scratch, one loss. Under v11 this is 0 wins in 2. Keep counting; recheck after about 5 v11 days, as the 12-01 review set.
+
+**Shadow pairs (Section 11):** none. v11 retired the 1DTE shadow and the low-delta test.
+
+**Rule change by the review:** none. Today was v11's first day, Kevin's amendments are only a day old, and one day of evidence is too thin. Flag for Kevin: trade 4 used the retired structural-close exit. Should the trader prompt drop it, or does Kevin want it back as a rule?
