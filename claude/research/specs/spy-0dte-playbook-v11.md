@@ -72,6 +72,8 @@ with this doc when a version bump changes a number.
 - **Single-name puts (e.g. NVDA):** only when the name is below its VWAP **and** its sector is
   red on the 5-minute chart. Never short a laggard while its sector rips. Skip if IV > 150%
   after a news gap.
+- **No chase:** skip the entry if SPY is more than **$0.60** past the trigger bar's close (Kevin, 2026-12-02;
+  the trader prompt used $0.40 before).
 
 ## 7. Stops and sizing
 

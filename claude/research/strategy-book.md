@@ -15,7 +15,7 @@ Last updated: 2026-11-18 (from the playbook spec; pending Kevin's confirmation o
 - **Timeframe:** 1-minute and 5-minute bars, 06:45-10:15 PT entries
 - **Setup / entry trigger:** price on the trade's side of VWAP, coiling in a tight flag or range near the
   session high (calls) or low (puts), then a 1-minute close through the flag or key level. Limit order at the ask;
-  no chase more than $0.40 past the trigger close.
+  no chase more than $0.60 past the trigger close (Kevin, 2026-12-02).
 - **Indicators:** VWAP, 5-min 9-EMA, 1-min volume vs prior-10-bar average, QQQ/SPY + SMH breadth
 - **Confluence score (0-6):** trend, structure, key level, breadth, volume (≥1.5x), time (06:45-09:00)
 - **Position sizing:** risk tier by score: 3 = $10, 4 = $15, 5 = $25, 6 = $35. Contracts = tier ÷ (delta ×
