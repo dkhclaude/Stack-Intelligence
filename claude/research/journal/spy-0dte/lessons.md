@@ -481,3 +481,24 @@ Robinhood cross-check (759470560): 4 round trips, 4 cancelled/filled stops, all 
 **Shadow pairs (Section 11):** none. v11 retired the 1DTE shadow and the low-delta test.
 
 **Rule change by the review:** none. Today was v11's first day, Kevin's amendments are only a day old, and one day of evidence is too thin. Flag for Kevin: trade 4 used the retired structural-close exit. Should the trader prompt drop it, or does Kevin want it back as a rule?
+
+## 2026-12-03 — 1 trade, $0 — playbook v11 (day 2), no rule change
+
+Robinhood cross-check (759470560): 1 round trip, all agentic. Buy filled 0.31 (limit 0.32) at 16:44:21Z. The 0.24 stop was cancelled at 16:46:38Z and the 0.31 breakeven stop placed at 16:46:44Z (cancel confirmed before the replace). It filled at 0.31 at 16:48:35Z. P&L history: $0, matches the journal. Flat, no open orders. Account $1,106.89.
+
+**Trade 1: SPY 742C, 1x, 0.31 → 0.31, $0. Grade A− (rules followed, scratch).**
+- Score 5/6 (missed volume), sized T1 ($10) because of the 2-loss streak carried from 12-02. Correct.
+- Time scored true honestly (08:44 PT is inside 06:45-09:00). Delta 0.187 is in the 0.18-0.25 band.
+- Stop at SPY 739.00 (under the flag low after the chop-high break) → 0.24. Risk $7 ≤ $10.
+- Right: the +20% breakeven step fired at +27% (mark 0.395). SPY then failed at the 739.73 high and faded. The step turned a likely loss into a scratch, as it did on 12-02 trade 2.
+- Wrong (minor): premium 0.31 is below the 0.35-0.45 guide, the same as 12-01 trade 3 and 12-02 trade 4.
+
+**Skips:** 11, all consistent with v11. 8 were size-0 (structural stops of 0.7-1.0 SPY points cost $13-20 per contract, above the $10 T1 cap). The others were no in-band delta, QQQ/SMH not confirming, whipsaw, and the 17:15Z cutoff. No stop was tightened to force a fit. Correct.
+
+**Pattern:** under v11, setups missing one factor stand at 1 win, 2 scratches and 2 losses (12-02 ×4, 12-03 ×1). The 12-02 review counted 0 wins in 2 by leaving out 12-02 trade 1 (missed volume, +$11). Too few trades to act on. Recheck after about 5 v11 days.
+
+**Observation for Kevin (no change, tier dollars are his):** with T1 at $10 on a wide-range day, 8 of 11 setups sized to 0. The streak rule keeps T1 in force until a win.
+
+**Shadow pairs (Section 11):** none. v11 retired them.
+
+**Rule change by the review:** none. This is v11's second day, and today gives no new evidence against any rule.
