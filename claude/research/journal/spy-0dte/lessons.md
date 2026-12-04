@@ -502,3 +502,15 @@ Robinhood cross-check (759470560): 1 round trip, all agentic. Buy filled 0.31 (l
 **Shadow pairs (Section 11):** none. v11 retired them.
 
 **Rule change by the review:** none. This is v11's second day, and today gives no new evidence against any rule.
+
+## 2026-12-04 — no trades, $0 — playbook v11 (day 3), no rule change
+
+Robinhood cross-check (759470560): no option orders and no realized trades today, matching the journal. Flat. Account $1,106.89.
+
+**No trades.** 27 skips on a trend-down day (session high 736.20 → LOD 727.45, below VWAP all morning). Skip reasons were size-0 (structural stops of $0.5–1.0 SPY cost $12–27 per contract against the $10 T1 cap; this happened on about 10 setups, including score-4/5 setups), volume fails, no-chase, countertrend calls below VWAP and one failed breakdown. No stop was tightened to force a fit. Process is correct.
+
+**Observation for Kevin (no change, tier dollars are his):** the 2-loss streak carries, so T1 stays at $10 until a win. Across 12-03 and 12-04, about 18 of 38 setups sized to 0 under the T1 cap, so the streak rule can block trading entirely on wide-range days.
+
+**Shadow pairs (Section 11):** none (retired in v11).
+
+**Rule change by the review:** none (no trades).
