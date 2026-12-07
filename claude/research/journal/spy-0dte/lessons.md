@@ -514,3 +514,20 @@ Robinhood cross-check (759470560): no option orders and no realized trades today
 **Shadow pairs (Section 11):** none (retired in v11).
 
 **Rule change by the review:** none (no trades).
+
+## 2026-12-07 — 1 trade, −$9 — playbook v11 (day 4), no rule change
+
+Robinhood cross-check (759470560): 1 round trip, both orders agentic. Buy 716P filled 0.39 (limit 0.41) at 17:37:28Z. The 0.31 stop-market was placed at 17:37:35Z and filled 0.30 at 17:40:03Z. P&L history: −$9, matches the journal. Flat, no open orders. Account $1,097.84.
+
+**Trade 1: SPY 716P, 1x, 0.39 → 0.30, −$9. Grade B+ (rules followed; the premium stop fired before the structural level).**
+- Score 5/6 (missed time: 09:37 PT is after 09:00). Factors: trend, structure, key_level (break of the 719.62 low), breadth (QQQ under its 642.15 low), volume (59k vs 28k avg). Sized T1 ($10) because of the 2-loss streak. Correct.
+- Delta 0.188 is in band and premium 0.39 is inside the 0.35-0.45 guide. Entry 719.64 is $0.08 past the trigger close, so no chase.
+- Stop at SPY 720.06 (above the 720.01 retest high) → 0.31 option stop, risk $8 ≤ $10. Correct math.
+- What went wrong: the stop filled at 0.30 with SPY at 719.84, still $0.22 below the 720.06 structural level. The delta conversion leaves no room for spread, theta and IV loss, so on a 0.42-point stop the option stop is effectively tighter than the structure. Not a rule breach. Fill slippage was 1¢ under the stop.
+- Right: the three earlier put setups were skipped correctly (two size-0, one failed breakdown without breadth confirm), and so was a fourth at 09:56 PT. No stop was tightened to force a fit. Flat by the cutoff.
+
+**Pattern:** this is the first v11 loss where the premium stop hit while the structural level held. One case is too thin to act on. Watch for more: if it repeats, consider a spread/theta buffer in the option-stop conversion (and the size-0 rule would then skip more setups). Streak is now 3 losses, so T1 stays in force.
+
+**Shadow pairs (Section 11):** none (retired in v11).
+
+**Rule change by the review:** none. One trade, process correct, and no repeated evidence yet.
