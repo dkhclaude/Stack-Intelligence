@@ -531,3 +531,25 @@ Robinhood cross-check (759470560): 1 round trip, both orders agentic. Buy 716P f
 **Shadow pairs (Section 11):** none (retired in v11).
 
 **Rule change by the review:** none. One trade, process correct, and no repeated evidence yet.
+
+## 2026-12-08 — 1 trade, −$9 — playbook v11 (day 5), no rule change
+
+Robinhood cross-check (759470560): 1 round trip, both orders agent-initiated. Buy 716P limit 0.65 filled 0.65 at 16:02:55Z. The 0.57 stop-market was placed at 16:03:03Z (8 s later) and filled 0.56 at 16:06:57Z. P&L history: −$9, matches the journal. Flat, no open orders. Account $1,088.79.
+
+**Trade 1: SPY 716P, 1x, 0.65 → 0.56, −$9. Grade B+ (rules followed; tight structural stop, premium above guide).**
+- Score 4/6 (trend, structure, key_level, time; missed breadth and volume) → T2, capped to T1 ($10) by the loss streak. Correct.
+- Setup: $720 round-number breakdown under a lower-high staircase. Entry 719.85 at 08:02 PT, inside the time window.
+- Stop at SPY ~720.20, above the 720.15 lower high → 0.57 option stop (implied delta ~0.23, in band). Risk $8 ≤ $10. Correct math, stop placed right after the fill.
+- Exit was valid: SPY reversed off the 719.36 LOD to 720.45, through the structural level. Unlike 12-07, the premium stop did not fire early; the structure really broke. Slippage 1¢.
+- Wrong (minor): premium 0.65 is well above the 0.35-0.45 guide. The structural level sat only $0.35 above entry with a $0.05 buffer over the lower high, so ordinary noise could take it.
+- Bookkeeping: the journal summary says consecutive_losses 5; by the 12-07 review count (3) today makes 4. Sizing is T1 either way.
+
+**Skips:** 3, all consistent with v11. Two call breakouts (16:53Z, 17:00Z) ran past the trigger and sized to 0 under the $10 T1 cap with structural stops; one was chop under VWAP. No stop was tightened to force a fit. Flat by the 17:15Z cutoff. The trader noted it missed the reversal from 719.73 to 722.8.
+
+**Pattern:** under v11, size-0 skips from the streak-capped T1 have now blocked setups on 12-03, 12-04 and 12-08. The 12-07 premium-stop-before-structure case did not repeat today (still 1 case). Missing-one-factor count unchanged (today's trade missed two factors).
+
+**Observation for Kevin (no change, tier dollars and streak rule are his):** the streak is at 4 losses and T1 stays in force until a win, but the $10 cap sizes most momentum breakouts to 0. The trader's suggestion to pre-stage limit entries at the trigger is one day of evidence; not adopted.
+
+**Shadow pairs (Section 11):** none (retired in v11).
+
+**Rule change by the review:** none. One trade, process correct, no repeated evidence for a rule the review may change.
