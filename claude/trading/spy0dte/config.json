@@ -55,6 +55,10 @@
   "ladder": [
     {
       "peak_gain": 0.2,
+      "lock_gain": -0.1
+    },
+    {
+      "peak_gain": 0.35,
       "lock_gain": 0.0
     },
     {

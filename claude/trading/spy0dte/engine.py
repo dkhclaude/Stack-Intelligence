@@ -189,7 +189,7 @@ def next_stop(entry: float, peak_mark: float, current_stop: float, cfg: dict = C
         if gain >= rung["peak_gain"] - 1e-9:
             lvl = round(entry * (1 + rung["lock_gain"]), 2)
             if lvl > target:
-                target, rule = lvl, f"peak +{rung['peak_gain']:.0%} -> lock +{rung['lock_gain']:.0%}"
+                target, rule = lvl, f"peak +{rung['peak_gain']:.0%} -> lock {rung['lock_gain']:+.0%}"
     tr = cfg["trail"]
     if gain >= tr["from_peak_gain"] - 1e-9:
         lvl = _cents_down(tr["fraction_of_peak"] * peak_mark)

@@ -53,11 +53,13 @@ TRADING (playbook v11 = the original v1 system, restored by Kevin 2026-12-01):
   the new stop. If a stop move is rejected because the quote is already through it, treat that as a stop hit and close.
 - **Exit ladder (v1):**
   - With 2+ contracts, sell half at +50%.
-  - Peak +20% -> stop to breakeven (Kevin 12-02; was +30%).
+  - Peak +20% -> stop to entry -10% (cuts the risk but leaves room for a normal pullback).
+  - Peak +35% -> stop to breakeven. (Kevin 12-07: "I don't want winners to get stopped out at breakeven on a normal
+    pullback." Was +20% -> breakeven, which scratched +27% peaks on 12-02 and 12-03.)
   - Peak +50% -> lock +25%.
   - Peak +80% -> lock +40%.
   - Peak +100% or more -> trail at 75% of the peak.
-  - Take profit early on any of: 2 lower 1-minute highs after a session high; a 5-minute close through the 9-EMA;
+  - Once the peak is +35% or more, take profit early on any of: 2 lower 1-minute highs after a session high; a 5-minute close through the 9-EMA;
     a 25% giveback of the peak gain within 3 minutes.
 - **No chase:** skip if SPY is > $0.60 past the trigger close (Kevin 12-02; was $0.40).
 - **Exits:** out by 10:30 unless the trend is expanding. FLAT BY 12:30 PT. No new entries after ~10:15.

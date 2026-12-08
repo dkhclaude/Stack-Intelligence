@@ -90,11 +90,12 @@ with this doc when a version bump changes a number.
 
 - With 2+ contracts (T3/T4): sell half at +50%, trail the rest.
 - Stop ladder on the option mark (gain = mark / entry - 1, using the peak mark):
-  - peak +20% -> stop to breakeven (Kevin, 2026-12-02; v1 used +30%)
+  - peak +20% -> stop to entry -10% (Kevin, 2026-12-07)
+  - peak +35% -> stop to breakeven (Kevin, 2026-12-07; was +20% from 12-02, v1 used +30%)
   - peak +50% -> stop locks +25%
   - peak +80% -> stop locks +40%
   - peak +100% or more -> trail at 75% of peak mark, raised in steps of >= $0.03
-- Take profit early on any of: 2 lower 1-minute highs after a session high; a 5-minute close
+- Once the peak is +35% or more, take profit early on any of: 2 lower 1-minute highs after a session high; a 5-minute close
   below the 9-EMA (above, for puts); the option giving back 25% of its peak gain within 3 minutes.
 - Robinhood allows one close order per contract: **cancel, confirm the cancel, then place the new stop.**
 - Out by 10:30 PT unless the trend is still expanding. **Flat by 12:30 PT.**
@@ -117,6 +118,9 @@ per day as a new version of this doc. It never changes tier dollar amounts.
 - **v11 amendments (Kevin, 2026-12-01/02), applied in place:** checks every 2 minutes (1 minute with an open
   position) to cut cost; no-chase limit $0.60; breakeven step at peak +20% instead of +30%, "until we start locking
   in profits again" (12-01 trade 1 peaked at +20% and still lost $23). Kevin decides when any of these change back.
+  12-07 (from 12-08): Kevin, "I don't want winners to get stopped out at breakeven on a normal pullback." The +20%
+  step now moves the stop to entry -10%; breakeven waits for peak +35%; the early take-profit triggers apply only
+  once the peak is +35%. Evidence: on 12-02 and 12-03 the +20% breakeven step scratched trades that peaked at +27%.
 
 - **v11 (2026-12-01, Kevin): full revert to v1.** Kevin: "It's time to go back to the very first system of inception."
   Evidence: v1-v7 (2026-11-10 to 11-20) netted +$437 on 18 exits (10 wins). v8-v10 (11-23 to 12-01) netted -$180

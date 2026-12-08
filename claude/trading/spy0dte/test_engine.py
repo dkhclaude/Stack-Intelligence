@@ -104,7 +104,9 @@ class Size(unittest.TestCase):
 class Exits(unittest.TestCase):
     def test_ladder(self):
         self.assertFalse(e.next_stop(0.40, 0.47, 0.20)["move"])          # +17.5%
-        self.assertEqual(e.next_stop(0.40, 0.48, 0.20)["stop"], 0.40)    # +20% -> BE (Kevin 12-02)
+        self.assertEqual(e.next_stop(0.40, 0.48, 0.20)["stop"], 0.36)    # +20% -> entry -10% (Kevin 12-07)
+        self.assertFalse(e.next_stop(0.40, 0.53, 0.36)["move"])          # +32.5%: still entry -10%
+        self.assertEqual(e.next_stop(0.40, 0.54, 0.36)["stop"], 0.40)    # +35% -> BE
         self.assertEqual(e.next_stop(0.40, 0.60, 0.40)["stop"], 0.50)    # +50% -> +25%
         self.assertEqual(e.next_stop(0.40, 0.72, 0.50)["stop"], 0.56)    # +80% -> +40%
         self.assertEqual(e.next_stop(0.40, 0.80, 0.56)["stop"], 0.60)    # +100% -> 75% of peak
