@@ -553,3 +553,23 @@ Robinhood cross-check (759470560): 1 round trip, both orders agent-initiated. Bu
 **Shadow pairs (Section 11):** none (retired in v11).
 
 **Rule change by the review:** none. One trade, process correct, no repeated evidence for a rule the review may change.
+
+## 2026-12-09 — 1 trade, +$21 — playbook v11 (day 6), no rule change
+
+Robinhood cross-check (759470560): 1 round trip, all orders agent-initiated. A first buy limit of 0.84 at 16:52:49Z did not fill and was cancelled at 16:53:06Z. The buy limit 0.89 filled at 0.88 at 16:53:21Z. The 0.78 stop-market was placed at 16:53:29Z (8 s later). It was cancelled at 17:00:37Z and the 0.88 stop was placed at 17:00:44Z. That stop was cancelled at 17:02:32Z and the position closed with a sell limit of 1.05 that filled at 1.09 at 17:02:39Z. P&L history: +$21, matches the journal. Flat, no open orders. Account $1,109.74.
+
+**Trade 1: SPY 718P, 1x, 0.88 → 1.09, +$21. Grade A− (rules followed, clean exit; premium above guide).**
+- Score 6/6 (trend, structure, key_level, breadth, volume, time) → T4 by score, capped to T1 ($10) by the 4-loss streak. Correct.
+- Trigger: the 16:50Z close at 723.66 broke the 723.93 day low, with QQQ and SMH confirming. Entry at 08:53 PT, inside the time window.
+- Stop at SPY 724.05, above the 724.00 lower high. Option stop 0.78, risk $10, which is the cap exactly. Correct math, and the stop was placed right after the fill.
+- Stop ladder: the peak of 1.19 (+35.2%) moved the stop to breakeven at 0.88. Cancel, confirm, then replace was done (7 s gap).
+- Exit: early take-profit after a 25% giveback. Peak gain 0.31, so the trigger is a mark ≤ 1.1125. The exit at 1.09 followed 2 higher 1-minute lows off the 722.53 session low. Valid under §8. The exit limit of 1.05 got a fill 4¢ better at 1.09.
+- Wrong (minor): premium 0.88 is about twice the 0.35-0.45 guide, the second day in a row above it (12-08 was 0.65). The entry was a re-fill at the ask 32 s after the 0.84 bid went unfilled. That is mild chasing, but still within the trigger bar.
+
+**Skips:** 13, all consistent with v11. 7 were size-0 or too wide (structural stops of $0.6-1.9 SPY cost $11-38 per contract, above the $10 T1 cap). The rest were breadth not confirming, failed breakdowns, chop below VWAP and the 17:15Z cutoff. No stop was tightened to force a fit.
+
+**Pattern:** the win ends the loss streak (4 → 0), so T2+ sizing is open again from tomorrow under the score engine. Above-guide premiums now on 2 days (12-08 0.65, 12-09 0.88). Both were sized correctly by risk, so the dollar risk did not grow. Watch, no action. The 12-07 premium-stop-before-structure case is still a single case.
+
+**Shadow pairs (Section 11):** none (retired in v11).
+
+**Rule change by the review:** none. The trade followed every rule, and there is no repeated evidence against a rule the review may change.
