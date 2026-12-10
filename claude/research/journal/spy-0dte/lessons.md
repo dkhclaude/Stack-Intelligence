@@ -573,3 +573,23 @@ Robinhood cross-check (759470560): 1 round trip, all orders agent-initiated. A f
 **Shadow pairs (Section 11):** none (retired in v11).
 
 **Rule change by the review:** none. The trade followed every rule, and there is no repeated evidence against a rule the review may change.
+
+## 2026-12-10 — 1 trade, +$26 — playbook v11 (day 7), no rule change
+
+Robinhood cross-check (759470560): 1 round trip, all orders agent-initiated. Buy limit 0.76 filled 0.71 at 16:39:56Z. The 0.58 stop-market was placed at 16:40:01Z (5 s later). It was cancelled at 16:44:40Z and the 0.63 stop placed at 16:44:46Z. That stop was cancelled at 16:46:40Z and the position closed with a sell limit of 0.88 that filled at 0.97 at 16:46:49Z. P&L history: +$26, matches the journal. Flat, no open orders. Account $1,135.69.
+
+**Trade 1: SPY 706P, 1x, 0.71 → 0.97, +$26. Grade A− (rules followed, good exit; premium above guide).**
+- Score 5/6 (trend, structure, key_level, breadth, volume; missed time) → T3 ($25). The streak was 0 after the 12-09 win, so there was no T1 cap. Correct.
+- Setup: trend-down day well below VWAP (~716.9), with an LOD-break retest. Entry at 08:40 PT, inside the time window.
+- Stop at SPY 711.35, the high of the LOD-break retest. Option stop 0.58, risk ~$13. floor(25/13) = 1 contract. Correct, and the stop was placed right after the fill.
+- Stop ladder: a mark of 0.935 (+32%) moved the stop to entry −10% (0.639 → 0.63, rounded down 1¢; harmless). Cancel, confirm, then replace was done (6 s gap).
+- Exit: peak 1.19 (+68%), then a 25% giveback within 3 minutes and a high-volume hammer at the new LOD 709.42. That is a valid §8 early take-profit. The fill at 0.97 was above the +25% lock (0.8875) the +50% rung called for. The peak and the exit came within about 2 minutes, so the exit made the missed lock-stop move moot.
+- Wrong (minor): premium 0.71 is above the 0.35-0.45 guide, the third day in a row (12-08 0.65, 12-09 0.88, 12-10 0.71).
+
+**Skips:** 8 windows, all consistent with v11: chase past $0.60, a structural stop too wide for the tier, low volume ×2, a hammer, failed-breakdown risk, a light-volume LOD break, and low-volume chop to the 17:15Z cutoff. No stop was tightened to force a fit.
+
+**Pattern:** above-guide premiums on 3 straight days (0.65 −$9, 0.88 +$21, 0.71 +$26). Each was sized by structural risk, so the dollar risk stayed in tier, and 2 of the 3 won. No evidence that the higher premium hurts, so no action. The 12-07 premium-stop-before-structure case is still a single case.
+
+**Shadow pairs (Section 11):** none (retired in v11).
+
+**Rule change by the review:** none. The trade followed every rule, and there is no repeated evidence against a rule the review may change.
