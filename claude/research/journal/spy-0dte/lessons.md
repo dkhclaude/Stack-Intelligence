@@ -593,3 +593,32 @@ Robinhood cross-check (759470560): 1 round trip, all orders agent-initiated. Buy
 **Shadow pairs (Section 11):** none (retired in v11).
 
 **Rule change by the review:** none. The trade followed every rule, and there is no repeated evidence against a rule the review may change.
+
+## 2026-12-11 — 3 trades, +$20 — playbook v11 (day 8), no rule change
+
+Robinhood cross-check (759470560): 3 round trips, all orders agent-initiated. P&L history: −$20, +$53, −$13 = +$20, matches the journal. Flat, no open orders. Account $1,155.54 (journal).
+- 712C: buy limit 0.76 filled 0.76 at 15:32:22Z; 0.56 stop-market placed 15:32:53Z (31 s later); filled 0.56 at 15:34:00Z.
+- 713C: buy limit 0.65 filled 0.62 at 16:20:51Z; stop 0.44 placed 16:21:04Z (13 s), then 0.56, 0.62, 0.78, 1.00. Each was cancel-confirm-replace with a 6-10 s gap. The 1.00 stop was cancelled at 16:35:26Z, and a sell limit of 1.07 filled 1.15 at 16:36:10Z.
+- 714C: buy limit 0.54 filled 0.50 at 17:11:56Z; 0.37 stop-market placed 17:12:22Z (26 s); filled 0.37 at 17:16:26Z.
+
+**Trade 1: SPY 712C, 1x, 0.76 → 0.56, −$20. Grade B (sizing right; tight stop, premium above guide, slow stop placement).**
+- Score 5/6 (trend, structure, key_level, breadth, time; missed volume) → T3 ($25). Streak 0. Correct.
+- Stop at SPY 706.10, only $0.09 under the 706.19 session-high breakout. Delta 0.22 → 0.56, risk $20 ≤ $25. The math is right.
+- Wrong: the option stop filled while SPY was at 706.23, still above the 706.10 structural level. That is the premium stop firing before the structure broke (second case after 12-07). The stop was placed 31 s after the fill (12-08 to 12-10 took 5-8 s). Premium 0.76 is above the 0.35-0.45 guide, the 4th day in a row.
+
+**Trade 2: SPY 713C, 1x, 0.62 → 1.15, +$53. Grade A (textbook ladder and exit).**
+- Score 5/6 → T3, max risk cut to $20 by the daily loss limit ($40 − $20 already lost). Stop at SPY 708.00 below the breakout bar low → 0.44, risk $18 ≤ $20. Correct.
+- Ladder: +25% → 0.56 (entry −10%); +35% (0.855) → breakeven 0.62; +50% (1.065) → 0.78 (+25% lock); +116% (1.34) → 1.00 (75% of peak). All per §8, with cancel-confirm-replace each time.
+- Exit: the peak gain was 0.72, so a 25% giveback means a mark ≤ 1.16 inside 3 min. The exit at 1.15 was valid. The sell limit of 1.07 filled 8¢ better.
+
+**Trade 3: SPY 714C, 1x, 0.50 → 0.37, −$13. Grade B− (legal but low quality; the premium stop again fired before the structure).**
+- Score 4/6 (no volume; time lost because entry was 09:12 PT) → T2 ($15). Stop at SPY 709.50 → 0.37, risk $13. Correct.
+- Wrong: the 709.75 breakout was taken after the time window and stalled at 709.6-710.0. The option decayed through 0.37 while SPY stayed above 709.50, which makes 3 cases of premium-stop-before-structure. Bookkeeping: the stop-out went out as a `stop` NTFY with blank fields before the `exit` message. The trader already logged the lesson.
+
+**Skips:** 14, all consistent with v11 (no breadth, wicks, no chase past $0.60, failed breakouts or breakdowns, score 4 marginal, time cutoff). No stop was tightened to force a fit.
+
+**Pattern:** premium-stop-before-structure now has 3 cases (12-07 716P, 12-11 712C, 12-11 714C), all losers of $9-20. The obvious fix is a spread/decay buffer under the converted option stop, with risk sized off the buffered stop. A $0.03 buffer would have pushed trade 2 to $21 (> $20 cap → size 0) and trade 3 to $16 (> $15 → size 0), so it would have skipped today's only winner. That counterfactual is net-negative today (+$53 lost, −$13 avoided), and it is unknown whether trade 1 would have survived. Not adopted. Keep counting. Above-guide premium now on 4 straight days (0.65, 0.88, 0.71, today 0.76/0.62/0.50). Results are mixed, and dollar risk stayed in tier.
+
+**Shadow pairs (Section 11):** none (retired in v11).
+
+**Rule change by the review:** none. All three trades followed v11 sizing and exit rules. The one repeated issue (premium stop before structure) has no candidate fix that today's evidence supports.
