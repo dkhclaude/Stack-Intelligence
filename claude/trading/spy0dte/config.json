@@ -1,0 +1,91 @@
+{
+  "playbook_version": 11,
+  "structural_close_exit": false,
+  "stop_reject_exit": true,
+  "underlyings": [
+    "SPY"
+  ],
+  "max_open_positions": 1,
+  "live_expiries_dte": [
+    0
+  ],
+  "shadow": {
+    "dte": 1,
+    "phase": "off",
+    "go_live_min_pairs": 20,
+    "go_live_min_fit_rate": 0.7
+  },
+  "overnight_risk_budget": 0,
+  "tiers": {
+    "3": {
+      "name": "T1",
+      "max_risk": 10
+    },
+    "4": {
+      "name": "T2",
+      "max_risk": 15
+    },
+    "5": {
+      "name": "T3",
+      "max_risk": 25
+    },
+    "6": {
+      "name": "T4",
+      "max_risk": 35
+    }
+  },
+  "daily_loss": {
+    "base": 40,
+    "profit_share": 0.5,
+    "max": 75
+  },
+  "max_account_fraction_per_trade": 0.3,
+  "losing_streak_cap": {
+    "streak": 2,
+    "tier": "T1",
+    "resets": "never (v1; v9 daily reset removed in v11)"
+  },
+  "volume_multiple": 1.5,
+  "time_window_pt": [
+    "06:45",
+    "09:00"
+  ],
+  "out_by_pt": "10:30",
+  "flat_by_pt": "12:30",
+  "ladder": [
+    {
+      "peak_gain": 0.2,
+      "lock_gain": -0.1
+    },
+    {
+      "peak_gain": 0.35,
+      "lock_gain": 0.0
+    },
+    {
+      "peak_gain": 0.5,
+      "lock_gain": 0.25
+    },
+    {
+      "peak_gain": 0.8,
+      "lock_gain": 0.4
+    }
+  ],
+  "trail": {
+    "from_peak_gain": 1.0,
+    "fraction_of_peak": 0.75,
+    "min_step": 0.03
+  },
+  "scale_out": {
+    "min_contracts": 2,
+    "at_gain": 0.5,
+    "fraction": 0.5
+  },
+  "capital_scaling": {
+    "enabled": false,
+    "base_account": 896.45,
+    "day_account": 1110.14,
+    "set_on": "2026-12-01",
+    "rounding": "floor_dollar",
+    "note": "DISABLED in v11 (revert to v1, Kevin 2026-12-01): flat base tiers $10/$15/$25/$35, daily loss $40+50% (max $75). tiers and daily_loss base/max are the base values at base_account; engine multiplies by day_account/base_account. Updated at end of each trading day to the closing account value (Kevin, 2026-11-23)."
+  }
+}
