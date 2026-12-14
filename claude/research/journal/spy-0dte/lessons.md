@@ -622,3 +622,29 @@ Robinhood cross-check (759470560): 3 round trips, all orders agent-initiated. P&
 **Shadow pairs (Section 11):** none (retired in v11).
 
 **Rule change by the review:** none. All three trades followed v11 sizing and exit rules. The one repeated issue (premium stop before structure) has no candidate fix that today's evidence supports.
+
+## 2026-12-14 — 2 trades, −$27 — playbook v11 (day 9), no rule change
+
+Robinhood cross-check (759470560): 2 round trips, all orders agent-initiated. P&L history: −$21 and −$6, total −$27. This matches the journal. Flat, no open orders. Account $1,128.44 (journal).
+- 705P: buy limit 0.54 filled 0.54 at 15:52:06.95Z. The 0.33 stop-market was placed at 15:52:49.6Z (43 s later) and filled 0.33 at 16:07:33Z.
+- 697P: buy limit 0.60 filled 0.60 at 17:56:57Z. The 0.54 stop-market was placed at 17:57:04Z (7 s later) and filled 0.54 at 18:05:48Z.
+
+**Trade 1: SPY 705P, 1x, 0.54 → 0.33, −$21. Grade B− (sizing right; premium stop fired before structure; slow stop placement).**
+- Score 5/6 (trend, structure, key_level, volume, time; missed breadth) → T3 ($25). The streak at entry was 1 (12-11 ended on a loss), so there was no T1 cap. Correct. Entry at 07:52 PT, inside the time window.
+- Stop at SPY 709.35, above the lower high. SPY was ~708.0 at entry, so the distance was $1.35. Option stop 0.33, risk $21 ≤ $25. The implied delta was only ~0.16 (the contract was $3 OTM).
+- Wrong: the stop was placed 43 s after the fill, the slowest yet (12-11 was 31 s; 12-08 to 12-10 were 5-8 s). Premium 0.54 is above the 0.35-0.45 guide (5th straight day). The journal fill omits `delta` and `entry_underlying`.
+- **Premium stop before structure, case 4.** At the 16:07:33Z fill SPY was 708.4-708.8, $0.55+ under the 709.35 level. Through 16:19 SPY peaked at 709.17 and never broke structure. The put went on to 3.41 (16:52Z) as SPY flushed to 700. Option 1-minute bars show a 0.26 low at 16:18Z while SPY was 709.17. So a $0.03 buffer (stop 0.30) would also have been hit, and so would a stop at the full $25 tier cap (0.29). Only an underlying-only stop would have held. That stop has no premium bound, so it cannot be sized inside the tier.
+
+**Trade 2: SPY 697P, 1x, 0.60 → 0.54, −$6. Grade B+ (correct process, small controlled loss).**
+- Score 4/6 (trend, structure, key_level, breadth; volume missing, time correctly not scored at 09:57 PT) → T2, capped to T1 ($10) by the 2-loss streak. Correct.
+- Stop at SPY 701.12, above the lower high; SPY was at 700.85 at entry, delta 0.215 → 0.54, risk $6 ≤ $10. Correct math, and the stop was placed 7 s after the fill.
+- Exit: the stop filled with SPY near 700.8. The 18:05-18:10Z bar then ran to 701.49, through 701.12, and SPY reached 703.9 by 18:40Z. So the structure did break, and the loss was the intended one.
+- Wrong (minor): the 0.60 premium is above the guide. The fill NTFY failed with a 429 and was not resent. The exit NTFY carried the entry details.
+
+**Skips:** about 25. All are consistent with v11: size 0 under the streak-capped $10 T1 (structural stops of $0.6-1.5 SPY cost $13-33 per contract), no-chase past $0.60, climax/no-base drops, and counter-trend chop. No stop was tightened to force a fit. The 16:32-16:52Z breakdown (SPY 707 → 702) was the day's move and was all size-0 under the T1 cap.
+
+**Pattern:** premium-stop-before-structure now has 4 clear cases (12-07 716P, 12-11 712C, 12-11 714C, 12-14 705P), all losers of $9-21. Today's case would have been the biggest winner of the month. No candidate fix the review is allowed to make works. A decay/spread buffer would still have been hit (0.26 low), and a wider premium stop would break the tier dollar caps (Kevin's). A structure-only stop is unbounded. Common thread: low-delta contracts (implied Δ ~0.16) with a $1+ structural distance, so theta and IV crush outrun the delta conversion. That is exactly what v11 §7 warns about. **Observation for Kevin:** consider requiring Δ ≥ 0.20 (closer strike) when the structural distance exceeds ~$1. That is a strike-selection change, but one case with an implied delta under 0.18 is not enough evidence. Streak is now 3, so T1 caps continue.
+
+**Shadow pairs (Section 11):** none (retired in v11).
+
+**Rule change by the review:** none. Both trades followed v11 sizing and exit rules. The repeated issue has no fix in review scope that today's data supports.
