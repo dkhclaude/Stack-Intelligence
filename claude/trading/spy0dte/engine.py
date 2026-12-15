@@ -17,7 +17,7 @@ import json
 import math
 import os
 import sys
-from datetime import time
+from datetime import datetime, time, timedelta, timezone
 from pathlib import Path
 
 CONFIG_PATH = Path(__file__).with_name("config.json")
@@ -102,12 +102,19 @@ def daily_loss_limit(realized_pnl: float, cfg: dict = CFG) -> float:
     return min(d["base"] + d["profit_share"] * max(realized_pnl, 0.0), d["max"])
 
 
-def effective_tier(score_result: dict, consecutive_losses: int, cfg: dict = CFG) -> dict:
-    """Apply the losing-streak cap. Returns {'tier', 'max_risk', 'capped'}."""
+def _today_pt() -> str:
+    return (datetime.now(timezone.utc) - timedelta(hours=8)).date().isoformat()
+
+
+def effective_tier(score_result: dict, consecutive_losses: int, cfg: dict = CFG,
+                   date: str | None = None) -> dict:
+    """Apply the losing-streak cap. Returns {'tier', 'max_risk', 'capped'}.
+    The cap is skipped on any PT date in losing_streak_cap.suspended_dates (Kevin's call)."""
     if score_result["tier"] is None:
         return {"tier": None, "max_risk": 0, "capped": False}
     cap = cfg["losing_streak_cap"]
-    if consecutive_losses >= cap["streak"]:
+    suspended = (date or _today_pt()) in cap.get("suspended_dates", [])
+    if consecutive_losses >= cap["streak"] and not suspended:
         t = tier_by_name(cap["tier"], cfg)
         if t["max_risk"] < score_result["max_risk"]:
             return {"tier": t["name"], "max_risk": t["max_risk"], "capped": True}
@@ -130,7 +137,7 @@ def size(p: dict, cfg: dict = CFG) -> dict:
     Optional (another position already open): open_positions (count), open_risk (its stop risk, $),
     open_premium (its premium, $)."""
     sc = score(p["factors"], cfg)
-    eff = effective_tier(sc, p.get("consecutive_losses", 0), cfg)
+    eff = effective_tier(sc, p.get("consecutive_losses", 0), cfg, p.get("date"))
     out = {**sc, "tier": eff["tier"], "max_risk": eff["max_risk"], "streak_capped": eff["capped"]}
 
     def skip(reason: str) -> dict:

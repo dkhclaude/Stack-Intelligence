@@ -42,6 +42,8 @@ TRADING (playbook v11 = the original v1 system, restored by Kevin 2026-12-01):
 - **Limits:**
   - Daily loss limit $40 + 50% of realized profit (max $75).
   - T1 cap after 2 straight losses. Per v1, the streak carries across days; count it from the journals.
+    Exception: the engine skips the cap on dates in config.json losing_streak_cap.suspended_dates
+    (Kevin turned it off for 2026-12-16). Still pass consecutive_losses; trust the engine's tier.
   - Total premium at most 30% of the account.
 - **Instruments:** long single-leg calls/puts only.
 - **Contract delta:** 0.18-0.25 (~$0.35-0.45 premium, 3-4 strikes OTM). If the structural stop does not fit the tier,

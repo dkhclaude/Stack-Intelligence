@@ -41,8 +41,13 @@ class Limits(unittest.TestCase):
         self.assertEqual(e.daily_loss_limit(30), 55)
         self.assertEqual(e.daily_loss_limit(500), 75)
 
+    def test_streak_cap_suspended_date(self):
+        cfg = {**e.CFG, "losing_streak_cap": {**e.CFG["losing_streak_cap"], "suspended_dates": ["2026-12-16"]}}
+        self.assertEqual(e.effective_tier(e.score(ALL), 3, cfg, "2026-12-16")["tier"], "T4")
+        self.assertEqual(e.effective_tier(e.score(ALL), 3, cfg, "2026-12-17")["tier"], "T1")
+
     def test_streak_cap(self):
-        eff = e.effective_tier(e.score(ALL), 2)
+        eff = e.effective_tier(e.score(ALL), 2, date="2026-12-17")
         self.assertEqual((eff["tier"], eff["max_risk"], eff["capped"]), ("T1", 10, True))
         self.assertEqual(e.effective_tier(e.score(ALL), 1)["tier"], "T4")
 

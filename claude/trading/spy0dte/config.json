@@ -43,7 +43,11 @@
   "losing_streak_cap": {
     "streak": 2,
     "tier": "T1",
-    "resets": "never (v1; v9 daily reset removed in v11)"
+    "resets": "never (v1; v9 daily reset removed in v11)",
+    "suspended_dates": [
+      "2026-12-16"
+    ],
+    "suspended_note": "Kevin 2026-12-15: T1 streak cap off for 2026-12-16 only (\"unnecessary\"). Streak still counted; tiers, delta band, stop-fit and daily loss limit unchanged."
   },
   "volume_multiple": 1.5,
   "time_window_pt": [
