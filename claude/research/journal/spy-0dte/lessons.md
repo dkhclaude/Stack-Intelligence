@@ -648,3 +648,15 @@ Robinhood cross-check (759470560): 2 round trips, all orders agent-initiated. P&
 **Shadow pairs (Section 11):** none (retired in v11).
 
 **Rule change by the review:** none. Both trades followed v11 sizing and exit rules. The repeated issue has no fix in review scope that today's data supports.
+
+## 2026-12-15 — no trades, $0 — playbook v11 (day 10), no rule change
+
+Robinhood cross-check (759470560): no option orders since 00:00 PT and no realized trades for the day. This matches the journal (trades [], realized 0, flat, no open orders). Account $1,128.44 (journal).
+
+**No trades.** About 11 skip entries: breakdowns sized to 0 contracts under the streak-3 T1 cap (for example 689P score 5, risk $13-16 vs the $10 cap), failed or absorbed new-low breaks, chop with QQQ/SMH diverging, a counter-trend V-bounce under PDC/VWAP (chase), and the entry cutoff. All are consistent with v11. No stop was tightened to force a fit. Process: clean.
+
+**Note:** the streak-3 T1 cap blocked every valid breakdown on a bearish trend day. Kevin has already suspended the cap for 2026-12-16 (commit 884460e). That is Kevin's call; the review doesn't touch it.
+
+**Shadow pairs (Section 11):** none (retired in v11).
+
+**Rule change by the review:** none (no trades).
