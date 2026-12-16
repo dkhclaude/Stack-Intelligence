@@ -660,3 +660,28 @@ Robinhood cross-check (759470560): no option orders since 00:00 PT and no realiz
 **Shadow pairs (Section 11):** none (retired in v11).
 
 **Rule change by the review:** none (no trades).
+
+## 2026-12-16 — 2 trades, −$9 — playbook v11 (day 11), no rule change
+
+Robinhood cross-check (759470560): 2 round trips, all orders agent-initiated. P&L history: −$9 and $0, total −$9. This matches the journal. Flat, no open orders. Account $1,128.44 → $1,119.34 (journal). Kevin's suspension of the streak T1 cap applied today.
+- 684P: buy limit 0.76 filled 0.76 at 14:50:52.5Z. The 0.60 stop was placed at 14:51:24.4Z (32 s later). Cancel 14:52:39 → 0.68 stop 14:52:47 (cancel-confirm-replace OK). Filled 0.67 at 14:59:39.8Z.
+- 686P: buy limit 0.72 filled 0.67 at 15:37:42.3Z. The 0.50 stop was placed at 15:38:12.4Z (30 s later). 0.60 at 15:40:55, 0.67 at 15:44:27 (each after a confirmed cancel). Filled 0.67 at 15:47:04.4Z.
+
+**Trade 1: SPY 684P, 1x, 0.76 → 0.67, −$9. Grade B+ (correct process; the ladder did its job).**
+- Score 5/6 (trend, structure, key_level, breadth, time; missed volume) → T3 ($25). Entry 06:50 PT, inside the window. Stop at SPY 690.40 (reclaim of 690), delta 0.199 → 0.60, risk $16 ≤ $25. Correct.
+- Ladder: peak 0.945 (+24%) → stop 0.68 (entry −10%), per §8. SPY bounced off the 688.33 LOD to 689.5 and the rung stopped it out −$9 instead of −$16. That was the rung, not a premium-before-structure stop, so it doesn't count toward that pattern.
+- Wrong (minor): the stop was placed 32 s after the fill (the target is under 10 s). Premium 0.76 is above the 0.35-0.45 guide (6th straight trading day).
+
+**Trade 2: SPY 686P, 1x, 0.67 → 0.67, $0. Grade B− (entry and ladder right; missed §8 early take-profit).**
+- Score 5/6 → T3 ($25), streak cap suspended. Stop at SPY 691.00 (above the 15:33 breakdown bar high), delta 0.21 → 0.50, risk $17 ≤ $25. Correct. Limit 0.72 filled 5¢ better.
+- Ladder: +20% → 0.60, +35% → 0.67 (breakeven). Correct, with cancel-confirm-replace each time.
+- **Wrong: missed the 25%-giveback early take-profit.** The 15-second option bars show the mark at about 0.95-0.99 at 15:44:15-15:44:45Z. Peak gain was ~0.30, so the trigger was a mark ≤ ~0.89 within 3 min. The mark went 0.86 at 15:45:00Z, 0.81 at 15:45:15Z and 0.76 at 15:45:30Z, well inside 3 min. §8 called for an exit at ~0.81-0.86 (+$14 to +$19). The trader logged no exit attempt, and the breakeven stop filled at 0.67 at 15:47:04Z. Cost: ~$14-19.
+- Also: the stop was placed 30 s after the fill.
+
+**Skips:** 9, all consistent with v11: no SMH confirmation on HOD breaks (17:04, 17:44Z), chase limit reached (16:46, 17:47Z), size 0 under the T2 $15 cap or the remaining daily room, and a failed breakdown that reclaimed LOD/PDL before entry (16:13Z). No stop was tightened to force a fit.
+
+**Pattern:** first case of a missed §8 giveback exit. Earlier giveback exits (12-09, 12-10, 12-11) were taken correctly. The fall from +44% to breakeven took about 2.5 min, faster than the 1-minute check cadence can react reliably. Candidate fix: once the peak is ≥ +35%, rest the stop at the 25%-giveback level (entry + 0.75 × peak gain), which would have filled ~0.89 today (+$22). Not adopted on one case. Keep counting. Stop placement now takes ~30 s on 3 of the last 4 trading days (12-11 31 s, 12-14 43 s, today 32/30 s).
+
+**Shadow pairs (Section 11):** none (retired in v11).
+
+**Rule change by the review:** none. Both trades followed v11 sizing and ladder rules. The one execution miss (giveback exit) is a single case.
