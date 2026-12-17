@@ -13,6 +13,14 @@ def factors(k):
 
 
 class Score(unittest.TestCase):
+    def test_time_derived_from_now_pt(self):
+        # v12: 12-17 trade 4 scored "time" at 09:10 PT -> must be 5/6 T3, not T4
+        r = e.score(dict(ALL, now_pt="09:10"))
+        self.assertEqual((r["score"], r["tier"]), (5, "T3"))
+        self.assertIn("time", r["factors_missed"])
+        r = e.score(dict(ALL, time=False, now_pt="08:44"))
+        self.assertEqual((r["score"], r["tier"]), (6, "T4"))
+
     def test_tiers(self):
         expected = {0: None, 1: None, 2: None, 3: ("T1", 10), 4: ("T2", 15), 5: ("T3", 25), 6: ("T4", 35)}
         for k, exp in expected.items():

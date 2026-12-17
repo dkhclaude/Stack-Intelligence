@@ -73,7 +73,15 @@ def volume_factor(trigger_volume: float, prior_10: list[float], cfg: dict = CFG)
 
 
 def score(factors: dict, cfg: dict = CFG) -> dict:
-    """factors: {name: bool} for the six FACTORS. Unknown keys rejected."""
+    """factors: {name: bool} for the six FACTORS. Unknown keys rejected.
+
+    v12: pass "now_pt" ("HH:MM", entry time PT) and the Time factor is derived from the
+    time window, overriding any caller-supplied "time" value (12-17: "time" was scored
+    at 09:10 PT, oversizing T3 -> T4)."""
+    factors = dict(factors)
+    now_pt = factors.pop("now_pt", None)
+    if now_pt is not None:
+        factors["time"] = in_time_window(now_pt, cfg)
     unknown = set(factors) - set(FACTORS)
     if unknown:
         raise ValueError(f"unknown factors: {sorted(unknown)}")

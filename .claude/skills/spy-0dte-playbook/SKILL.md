@@ -34,8 +34,8 @@ spec and config disagree, follow the spec and flag the mismatch to Kevin.
 
 ```bash
 E=claude/trading/spy0dte/engine.py
-python3 $E score '{"trend":true,"structure":true,"key_level":true,"breadth":false,"volume":true,"time":true}'
-python3 $E size  '{"factors":{...},"side":"call","entry_premium":0.41,"delta":0.21,
+python3 $E score '{"trend":true,"structure":true,"key_level":true,"breadth":false,"volume":true,"now_pt":"08:12"}'
+python3 $E size  '{"factors":{...,"now_pt":"HH:MM"},"side":"call","entry_premium":0.41,"delta":0.21,
                    "entry_underlying":601.30,"stop_underlying":600.55,
                    "account_value":<get_portfolio>,"realized_pnl":<today net>,"consecutive_losses":<straight losses, carried across days (v1/v11)>}'
 python3 $E stop  '{"entry":0.41,"peak_mark":0.62,"current_stop":0.25}'

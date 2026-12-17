@@ -685,3 +685,38 @@ Robinhood cross-check (759470560): 2 round trips, all orders agent-initiated. P&
 **Shadow pairs (Section 11):** none (retired in v11).
 
 **Rule change by the review:** none. Both trades followed v11 sizing and ladder rules. The one execution miss (giveback exit) is a single case.
+
+## 2026-12-17 — 4 trades, +$3 — playbook v11 (day 12), rule change → v12 (engine-derived Time factor)
+
+Robinhood cross-check (759470560): 4 round trips, all orders agent-initiated. P&L history: +$20, +$16, −$5, −$28, total +$3. This matches the journal. Flat, no open orders. Account $1,122.02 (journal). Journal summary lists trade 1 as qty 1; the fill and orders show 2 (summary typo).
+- 716C: buy 2 @ 0.45 at 16:12:11.6Z. 0.40 stop at 16:12:56.9Z (45 s). Ladder 0.41 → 0.45 (each after a confirmed cancel). Sold 2 @ 0.55 (limit) at 16:17:59.7Z.
+- 718C: buy 2 @ 0.35 (limit 0.36) at 16:28:16.5Z. 0.27 stop at 16:28:47.1Z (31 s). 0.32 at 16:33:41. Sold 2 @ 0.43 (limit) at 16:35:54.9Z.
+- 718C: buy 1 @ 0.53 at 16:43:42.8Z. 0.30 stop at 16:44:08.0Z (25 s). 0.48 at 16:49:31. Stop filled 0.48 at 17:00:04.4Z.
+- 719C: buy 2 @ 0.44 (limit 0.45) at 17:09:51.5Z. 0.30 stop at 17:10:20.8Z (29 s). Stop filled 0.30 at 17:11:10.6Z.
+
+**Trade 1: SPY 716C, 2x, 0.45 → 0.55, +$20. Grade A− (correct sizing and early TP).**
+- Score 4/6 (trend, structure, key_level, time) → T2 ($15), capped to T1 ($10) by the streak carried in. Stop SPY 712.87 below the breakout higher low, delta 0.216 → 0.40, risk $10 ≤ $10. Correct. Premium 0.45 inside the guide.
+- Ladder: +20% → 0.41, +35% (peak 0.62) → breakeven 0.45 (order placed, not journaled). Giveback exit: trigger ~0.58, filled 0.55, within 3 min. Correct.
+- Wrong (minor): stop placed 45 s after the fill. The breakeven stop move is missing from the journal.
+
+**Trade 2: SPY 718C, 2x, 0.35 → 0.43, +$16. Grade A− (correct process).**
+- Score 5/6 (missed volume) → T3 ($25). Streak reset by trade 1's win. Stop SPY 714.05 below the HOD-break retest, delta 0.178 → 0.27, risk $16 ≤ $25. Correct.
+- Ladder +20% → 0.32. Peak 0.48 (+37%); giveback trigger ~0.45, filled 0.43. Correct.
+- Wrong (minor): the breakeven step at +35% wasn't placed before the exit (the exit came first, so no cost). Stop at 31 s.
+
+**Trade 3: SPY 718C, 1x, 0.53 → 0.48, −$5. Grade B+ (correct process, small controlled loss).**
+- Score 6/6 at 08:44 PT → T4 ($35). Stop SPY 714.70, delta 0.25 → 0.30, risk $23 → floor(35/23) = 1. Correct. Premium 0.53 above the guide.
+- Ladder: peak 0.67 (+26%) → 0.48 (entry −10%). Correct; filled on a wick.
+
+**Trade 4: SPY 719C, 2x, 0.44 → 0.30, −$28. Grade C (oversized: Time scored after 09:00).**
+- Fill 09:09:51 PT, after the 06:45-09:00 window, yet logged 6/6 with "time". The real score was 5/6 → T3 ($25). Risk $14/contract → 1 contract. Two contracts risked $28 > $25. The extra contract cost $14.
+- Stop SPY 715.75 below the consolidation base, correct structure. The HOD breakout failed within ~1 min. Entry ~5 min after the 17:05 breakout bar, so check the no-chase rule; not verifiable from the journal (no entry_underlying).
+- Also: a blank "ALERT ops: ?" NTFY went out at fill time (resent with a body). Stop placed at 29 s.
+
+**Skips:** 3, consistent with v11 (stop too wide at 15:14Z; new HODs on weak volume 17:49Z and 18:00-18:13Z before the cutoff). No stop was tightened to force a fit.
+
+**Pattern:** stop placement after the fill is still 25-45 s (6 of the last 7 trading days). The giveback exit worked on both +35% trades today (filled 2-3¢ under the trigger). That counts against yesterday's candidate (resting giveback stop): 1 miss and 2 working exits.
+
+**Shadow pairs (Section 11):** none (retired in v11).
+
+**Rule change by the review: v12.** The engine derives the Time factor from `now_pt` (entry time PT) and overrides a hand-scored value. Evidence: trade 4 above (−$14 extra). Tiers, limits and caps unchanged. Tests: 29 OK.
