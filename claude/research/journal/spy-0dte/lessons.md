@@ -720,3 +720,17 @@ Robinhood cross-check (759470560): 4 round trips, all orders agent-initiated. P&
 **Shadow pairs (Section 11):** none (retired in v11).
 
 **Rule change by the review: v12.** The engine derives the Time factor from `now_pt` (entry time PT) and overrides a hand-scored value. Evidence: trade 4 above (−$14 extra). Tiers, limits and caps unchanged. Tests: 29 OK.
+
+## 2026-12-18 — no trades, $0 — playbook v12 (day 1)
+
+Robinhood cross-check (759470560): one agent-initiated order, SPY 12/18 731C buy 1 @ 0.32 limit (gfd), created 16:49:27Z, cancelled 16:49:55Z, 0 filled. No other option orders. Realized P&L $0, which matches the journal. Flat, no open orders. Account $1,122.02 (journal).
+
+**No trades.** No grades.
+- Attempt: the 08:48 PT 731C setup scored 6/6, capped to T1 ($10) by the 2-loss streak carried in. The limit at the ask didn't fill within ~28 s. The order was cancelled with the cancel confirmed, and the agent did not chase. This is correct process.
+- Journal nit: the summary logs the attempt at "15:49Z"; the order was created at 16:49:27Z (08:49 PT, which matches the notes). Off by one hour.
+- Skips: consistent with v12 (stops too wide for T1, failed breakouts, chop, low volume, counter-trend flush, no trigger before the 18:15Z cutoff).
+- The loss streak stays at 2, so the T1 cap carries into 12-21.
+
+**Shadow pairs (Section 11):** none (retired in v11).
+
+**Rule change by the review:** none (no trades).
