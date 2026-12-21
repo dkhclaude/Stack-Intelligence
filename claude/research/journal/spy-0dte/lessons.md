@@ -734,3 +734,17 @@ Robinhood cross-check (759470560): one agent-initiated order, SPY 12/18 731C buy
 **Shadow pairs (Section 11):** none (retired in v11).
 
 **Rule change by the review:** none (no trades).
+
+## 2026-12-21 — no trades, $0 — playbook v12 (day 2)
+
+Robinhood cross-check (759470560): no option orders created today. The journal says the same: 0 trades, realized $0, flat. Account $1,122.02 (journal).
+
+**No trades.** No grades.
+- 12 skips, consistent with v12. Most failed on structural stop width at the T1 ($10) cap from the 2-loss streak (07:15, 07:49, 08:19, 08:33, 08:44). Others failed on breadth, volume or chase, or on the 10:15 cutoff. No stop was tightened to force a fit.
+- Process nits: the morning read skipped the news check on gappers. The 06:21 usage alert misstated the reset time (it said Fri 12-25; the actual reset was Mon 12-21 20:00 PT).
+- Observation (not a rule change): T1 plus a 2-loss streak blocked every valid structure for the 2nd straight day. The tier dollars and the streak cap are Kevin's to change, so this is flagged only.
+- The loss streak stays at 2, so the T1 cap carries into 12-22.
+
+**Shadow pairs (Section 11):** none (retired in v11).
+
+**Rule change by the review:** none (no trades).
