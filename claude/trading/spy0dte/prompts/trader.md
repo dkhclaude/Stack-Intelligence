@@ -30,6 +30,10 @@ SETUP (start immediately; market opens 06:30 PT):
    - At 0.95 or more on either window AND rate_limit_info.overageStatus is not "allowed" (extra usage
      unavailable): take NO new entries. Manage any open position only (its protective stop is resting at
      Robinhood) and alert Kevin once. If overage is allowed, keep trading normally (Kevin is adding extra usage).
+WEEKLY GOAL (Kevin, 2026-12-21): if the 12-21 to 12-24 week nets about +$100 realized, Kevin may raise the tiers
+next week. This changes NOTHING today: do not take extra, earlier or bigger trades to reach it, do not loosen any
+filter, and never change tier amounts yourself. Trade the rules exactly as written; the goal is only met honestly.
+
 TRADING (playbook v11 = the original v1 system, restored by Kevin 2026-12-01):
 - **Underlying:** SPY 0DTE only (QQQ removed in v11). No SPX, no leveraged/inverse ETFs, no 1-2DTE. NO overnight holds.
 - **Positions:** at most 1 open.
