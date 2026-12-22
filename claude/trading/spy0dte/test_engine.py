@@ -13,6 +13,23 @@ def factors(k):
 
 
 class Score(unittest.TestCase):
+    def test_trend_vwap_side_v13(self):
+        # 12-22 trade 3: call scored trend with SPY 726.90 under VWAP 727.23
+        r = e.score(dict(ALL, side="call", price=726.90, vwap=727.23))
+        self.assertEqual(r["score"], 5)
+        self.assertIn("trend", r["factors_missed"])
+        r = e.score(dict(ALL, side="put", price=724.73, vwap=726.90))
+        self.assertEqual(r["score"], 6)
+        r = e.score(dict(ALL, trend=False, side="call", price=728, vwap=727))
+        self.assertEqual(r["score"], 5)  # never adds the point
+        with self.assertRaises(ValueError):
+            e.score(dict(ALL, side="long", price=1, vwap=2))
+        # size() fills side/price from the trade when vwap is in factors
+        r = e.size(dict(factors=dict(ALL, vwap=727.23), side="call", entry_premium=0.23,
+                        delta=0.20, entry_underlying=726.90, stop_underlying=726.40,
+                        account_value=1121.74, realized_pnl=0, consecutive_losses=0))
+        self.assertEqual(r["score"], 5)
+
     def test_time_derived_from_now_pt(self):
         # v12: 12-17 trade 4 scored "time" at 09:10 PT -> must be 5/6 T3, not T4
         r = e.score(dict(ALL, now_pt="09:10"))

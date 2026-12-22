@@ -1,5 +1,5 @@
 {
-  "playbook_version": 12,
+  "playbook_version": 13,
   "structural_close_exit": false,
   "stop_reject_exit": true,
   "underlyings": [

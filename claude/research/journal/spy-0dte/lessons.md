@@ -748,3 +748,36 @@ Robinhood cross-check (759470560): no option orders created today. The journal s
 **Shadow pairs (Section 11):** none (retired in v11).
 
 **Rule change by the review:** none (no trades).
+
+## 2026-12-22 — 4 trades, −$40 (daily loss limit hit) — playbook v12 (day 3)
+
+Robinhood cross-check (759470560): 4 round trips, all orders agent-initiated. P&L history: −$7, +$7, −$30, −$10, total −$40. This matches the journal. Flat, no open orders. Account $1,081.74 (journal).
+- 722P: buy 1 @ 0.43 (limit 0.45) at 15:09:14.9Z. 0.35 stop at 15:09:43.6Z (29 s). Stop filled 0.36 at 15:11:01.5Z.
+- 724P: buy 1 @ 0.27 (limit 0.30) at 16:17:02.3Z. 0.21 stop at 16:17:54.3Z (52 s). Cancel, then 0.27 at 16:20:56. Cancel, then 0.34 at 16:26:38. Stop filled 0.34 at 16:26:54.9Z. The journal exit time (08:28:47) is 2 min late.
+- 729C: buy 3 @ 0.23 (limit 0.26) at 16:43:00.5Z. 0.13 stop at 16:43:30.3Z (30 s). Stop filled 0.13 at 17:03:05.1Z.
+- 723P: buy 1 @ 0.32 (limit 0.34) at 17:31:07.8Z. 0.22 stop at 17:31:39.6Z (32 s). Stop filled 0.22 at 17:37:23.6Z.
+
+**Trade 1: SPY 722P, 1x, 0.43 → 0.36, −$7. Grade B (correct process, stop very tight).**
+- Score 5/6 (missed volume, 1.46x) → T3, capped to T1 ($10) by the 2-loss streak. Stop SPY 726.32 above the 07:05 bar high, delta 0.184 → 0.35, risk $8. Correct. With trend (SPY under VWAP, lower highs).
+- Wrong: the structure sat only ~$0.43 from entry, so a 5¢ poke above it (726.37) stopped the trade, and SPY then fell to 725.87. The fill came ~4 min after the trigger bar; the chase can't be checked (no entry_underlying).
+
+**Trade 2: SPY 724P, 1x, 0.27 → 0.34, +$7. Grade A− (correct process).**
+- Score 6/6, still T1 ($10) on a 3-loss streak. Stop SPY 727.02, delta 0.183 → 0.21, risk $6. Correct.
+- Ladder: +35% → breakeven 0.27, then +50% (peak 0.455, +69%) → lock +25% = 0.34. Cancel-confirm-replace done both times. The lock stop filled 17 s after it was placed, so the giveback rule had no time to act.
+- Wrong (minor): stop placed 52 s after the fill. The 08:17:59 STOP NTFY was malformed ("? -> ?"). The win reset the streak.
+
+**Trade 3: SPY 729C, 3x, 0.23 → 0.13, −$30. Grade C (oversized: Trend scored under VWAP, counter-trend).**
+- Logged 6/6 → T4 ($35). Stop SPY 726.50, delta 0.20 → 0.13, risk $10 → 3 contracts = $30. The math is right for the score given.
+- Wrong: at 08:43 PT SPY was ~726.9. Session VWAP from the 5-minute bars was ~727.23, and the session had lower highs from 728.79. The Trend factor needs price on the call side of VWAP, so the real score was at most 5/6 → T3 ($25) → 2 contracts at $20. The extra contract cost $10. The key level is also doubtful (727 is not a $5 round number or a session high). This was a counter-trend call on a down day, which v12 §5 rules out. SPY flushed to 725.14.
+
+**Trade 4: SPY 723P, 1x, 0.32 → 0.22, −$10. Grade B (correct process, late in the day).**
+- Score 5/6 (Time correctly off at 09:31) → T3, capped at $10 by the remaining daily room ($40 − $30). Stop SPY 725.15 above the trigger bar high, delta 0.23 → 0.22, risk $10. Correct. With trend; the trigger was a LOD break on 41k volume.
+- Wrong: SPY reclaimed the level within 6 min (high 725.50). The skip of the 09:25 low-volume break was correct.
+
+**Skips:** consistent with v12 (the 09:23 wick with no confirmation; the 09:25 low-volume LOD break).
+
+**Pattern:** stop placement after the fill was again 29-52 s (7 of the last 8 trading days). Three of today's four trades were stopped within $0.05-0.35 of the structural level before the move resumed (trades 1, 4). Flagged only. The NTFY fill line showed "max risk $?" because `risk` was passed instead of `max_risk` (trade 4).
+
+**Shadow pairs (Section 11):** none (retired in v11).
+
+**Rule change by the review: v13.** When `vwap` is passed, the engine removes the Trend point if price is on the wrong side of VWAP for the trade side (it never adds the point). Evidence: trade 3 above (−$10 extra). Tiers, limits and caps unchanged. Tests: 30 OK. The streak is 2 losses (trades 3 and 4), so the T1 cap carries into 12-23.

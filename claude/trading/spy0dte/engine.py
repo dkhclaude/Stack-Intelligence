@@ -77,11 +77,26 @@ def score(factors: dict, cfg: dict = CFG) -> dict:
 
     v12: pass "now_pt" ("HH:MM", entry time PT) and the Time factor is derived from the
     time window, overriding any caller-supplied "time" value (12-17: "time" was scored
-    at 09:10 PT, oversizing T3 -> T4)."""
+    at 09:10 PT, oversizing T3 -> T4).
+
+    v13: pass "side" ("call"/"put"), "price" (SPY at entry) and "vwap" and the Trend
+    factor is forced False when price is on the wrong side of VWAP (calls need
+    price > vwap, puts price < vwap). It can only remove the point, never add it:
+    the 5-minute higher-highs/lower-lows half is still judged by the trader
+    (12-22: a 729C was scored "trend" with SPY ~726.9 under VWAP ~727.23, T4 3x)."""
     factors = dict(factors)
     now_pt = factors.pop("now_pt", None)
     if now_pt is not None:
         factors["time"] = in_time_window(now_pt, cfg)
+    side = factors.pop("side", None)
+    price = factors.pop("price", None)
+    vwap = factors.pop("vwap", None)
+    if side is not None and price is not None and vwap is not None:
+        if side not in ("call", "put"):
+            raise ValueError(f"side must be call or put, got {side!r}")
+        right_side = float(price) > float(vwap) if side == "call" else float(price) < float(vwap)
+        if not right_side:
+            factors["trend"] = False
     unknown = set(factors) - set(FACTORS)
     if unknown:
         raise ValueError(f"unknown factors: {sorted(unknown)}")
@@ -144,7 +159,11 @@ def size(p: dict, cfg: dict = CFG) -> dict:
     account_value, realized_pnl (today, net), consecutive_losses, side ('call'|'put').
     Optional (another position already open): open_positions (count), open_risk (its stop risk, $),
     open_premium (its premium, $)."""
-    sc = score(p["factors"], cfg)
+    f = dict(p["factors"])
+    if "vwap" in f:  # v13: VWAP-side Trend check uses the trade side and entry price
+        f.setdefault("side", p.get("side"))
+        f.setdefault("price", p.get("entry_underlying"))
+    sc = score(f, cfg)
     eff = effective_tier(sc, p.get("consecutive_losses", 0), cfg, p.get("date"))
     out = {**sc, "tier": eff["tier"], "max_risk": eff["max_risk"], "streak_capped": eff["capped"]}
 
