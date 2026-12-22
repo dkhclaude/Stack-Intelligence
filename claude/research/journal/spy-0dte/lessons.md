@@ -776,7 +776,7 @@ Robinhood cross-check (759470560): 4 round trips, all orders agent-initiated. P&
 
 **Skips:** consistent with v12 (the 09:23 wick with no confirmation; the 09:25 low-volume LOD break).
 
-**Pattern:** stop placement after the fill was again 29-52 s (7 of the last 8 trading days). Three of today's four trades were stopped within $0.05-0.35 of the structural level before the move resumed (trades 1, 4). Flagged only. The NTFY fill line showed "max risk $?" because `risk` was passed instead of `max_risk` (trade 4).
+**Pattern:** stop placement after the fill was again 29-52 s (7 of the last 8 trading days). Trades 1 and 4 were stopped by small pokes ($0.05-0.35) through the structural level before the move resumed. Flagged only. The NTFY fill line showed "max risk $?" because `risk` was passed instead of `max_risk` (trade 4).
 
 **Shadow pairs (Section 11):** none (retired in v11).
 
