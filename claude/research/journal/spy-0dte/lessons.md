@@ -781,3 +781,21 @@ Robinhood cross-check (759470560): 4 round trips, all orders agent-initiated. P&
 **Shadow pairs (Section 11):** none (retired in v11).
 
 **Rule change by the review: v13.** When `vwap` is passed, the engine removes the Trend point if price is on the wrong side of VWAP for the trade side (it never adds the point). Evidence: trade 3 above (−$10 extra). Tiers, limits and caps unchanged. Tests: 30 OK. The streak is 2 losses (trades 3 and 4), so the T1 cap carries into 12-23.
+
+## 2026-12-23 — 1 trade, −$2 — playbook v13 (day 1)
+
+Robinhood cross-check (759470560): 1 round trip, all orders agent-initiated. P&L history: −$2. This matches the journal. Flat, no open orders. Account ~$1,079.74 (journal).
+- 733C: buy 1 @ 0.24 (limit 0.26) at 17:45:51.7Z. 0.15 stop at 17:46:29.3Z (38 s). Cancelled at 17:50:22, then 0.22 placed at 17:50:31 (cancel-confirm-replace, 9 s with no stop). Stop filled 0.22 at 17:52:14.7Z.
+
+**Trade 1: SPY 733C, 1x, 0.24 → 0.22, −$2. Grade A− (correct process, small loss).**
+- Score 5/6 (trend, structure, key_level, breadth, volume; Time off at 09:45) → T3, capped to T1 ($10) by the 2-loss streak. Stop SPY 731.35 below the 09:43 breakout bar low, delta .237 → 0.15, risk $9. Correct. With trend (above VWAP ~729.9), and QQQ/SMH confirmed. This was the first long-side setup of the day where the structure fit the cap.
+- Ladder: peak 0.295 (+23%) → stop to entry −10% = 0.22 per §8. Done correctly with cancel-confirm-replace. SPY faded from the 731.96 HOD and filled the stop. The ladder turned a possible −$9 into −$2.
+- Wrong (minor): stop placed 38 s after the fill (the same pattern as before, now 8 of 9 days). The fill came ~2 min after the 09:43 trigger bar; the chase can't be checked (no entry_underlying in the journal).
+
+**Skips (6):** consistent with v13. 07:18, 07:21, 07:56 and 09:39 were valid setups, but the structural stop did not fit the $10 T1 cap, and there was no lower-delta substitution (correct). At 08:47 the bar had already reversed through the stop (correct). At 09:26 QQQ/SMH did not confirm (correct; the filter was not loosened). The v13 VWAP-trend check did not change any score today.
+
+**Pattern / flags (not rule changes):** this is the 3rd straight session where the T1 streak cap blocked most valid structures (4 of 6 skips today). Tier dollars and the streak cap are Kevin's to change. The streak is now 3 losses, so the T1 cap carries into 12-24 (a half-day session).
+
+**Shadow pairs (Section 11):** none (retired in v11).
+
+**Rule change by the review:** none. One trade, process correct; the only miss (stop delay) is execution, not a rule. The ladder that decided the outcome is Kevin's (12-07).
