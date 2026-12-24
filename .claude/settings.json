@@ -2,7 +2,11 @@
   "permissions": {
     "allow": [
       "mcp__claude-code-remote__create_session",
-      "mcp__claude-code-remote__send_message"
+      "mcp__claude-code-remote__send_message",
+      "mcp__Robinhood__place_option_order",
+      "mcp__Robinhood__cancel_option_order",
+      "mcp__9c70e635-0257-4f17-a0bd-b2b7b3616d7e__place_option_order",
+      "mcp__9c70e635-0257-4f17-a0bd-b2b7b3616d7e__cancel_option_order"
     ]
   },
   "autoCompactWindow": 200000
