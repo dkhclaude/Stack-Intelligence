@@ -799,3 +799,16 @@ Robinhood cross-check (759470560): 1 round trip, all orders agent-initiated. P&L
 **Shadow pairs (Section 11):** none (retired in v11).
 
 **Rule change by the review:** none. One trade, process correct; the only miss (stop delay) is execution, not a rule. The ladder that decided the outcome is Kevin's (12-07).
+
+## 2026-12-24 — no trades, $0 — playbook v13 (day 2, half-day session)
+
+Robinhood cross-check (759470560): no option orders today, which matches the journal. The account is flat at ~$1,079.69.
+
+**No trades.** No grades.
+- At 07:03 PT there was a valid T1 setup: HOD break, score 5 (no volume), 1x 741C @0.22, stop 0.13. The order review was clean, but the session permission check denied `place_option_order`. The trader did not retry or work around it, which was correct, and sent an NTFY alert.
+- Later HOD breaks (07:14, 07:30-07:45, 08:10, 08:20-08:25) were not attempted because placement stayed blocked. Several of them had low volume anyway.
+- Fix after close: commit 180e049 allows option order place/cancel for the unattended trader. Check that the allow rule is in effect at the next run.
+
+**Shadow pairs (Section 11):** none (retired in v11).
+
+**Rule change by the review:** none (no trades). The streak stays at 3 losses, so the T1 cap carries into the next session.
