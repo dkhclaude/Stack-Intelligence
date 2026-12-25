@@ -812,3 +812,7 @@ Robinhood cross-check (759470560): no option orders today, which matches the jou
 **Shadow pairs (Section 11):** none (retired in v11).
 
 **Rule change by the review:** none (no trades). The streak stays at 3 losses, so the T1 cap carries into the next session.
+
+## 2026-12-25 — no trading (holiday/closed)
+
+Christmas Day: the NYSE is closed. The trader logged the closure at 06:21 PT and stopped. No trades, no grades, no rule change. The streak and the T1 cap carry over unchanged to the next session.
