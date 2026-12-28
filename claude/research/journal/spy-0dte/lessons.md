@@ -816,3 +816,22 @@ Robinhood cross-check (759470560): no option orders today, which matches the jou
 ## 2026-12-25 — no trading (holiday/closed)
 
 Christmas Day: the NYSE is closed. The trader logged the closure at 06:21 PT and stopped. No trades, no grades, no rule change. The streak and the T1 cap carry over unchanged to the next session.
+
+## 2026-12-28 — 1 trade, +$15 — playbook v13 (day 3)
+
+Robinhood cross-check (759470560): 1 round trip, all 4 orders agent-initiated. P&L history: +$15. This matches the journal. Flat, no open orders. Account ~$1,094.64 (journal).
+- 738C: buy 1 @ 0.24 (limit 0.25) at 16:37:51.9Z. Stop 0.14 at 16:38:26.1Z (34 s). Cancelled at 16:49:44.0Z, then 0.30 placed at 16:49:55.8Z (cancel-confirm-replace, 12 s with no stop). The 0.30 stop was cancelled at 16:52:52.1Z, then a sell limit 0.38 at 16:53:03.0Z filled at 0.39 (10 s with no stop).
+
+**Trade 1: SPY 738C, 1x, 0.24 → 0.39, +$15. Grade A− (correct process, good outcome).**
+- Score 6/6 (trend, structure, key_level, breadth, volume, time) → T4, capped to T1 ($10) by the 3-loss streak. The flag breakout above 736.64 closed at 736.68 on 2.35x volume, with QQQ/SMH confirming. Price was above VWAP (736.30), so the v13 trend check passed. Stop SPY 736.25 (below VWAP), delta 0.23 → 0.14, risk $10. Correct. Entry at SPY 736.66 was at the trigger close, so there was no chase.
+- Ladder: the peak jumped from under +20% to +50% between checks (mark 0.395). The stop went straight to lock +25% = 0.30. Correct per §8, with cancel-confirm-replace.
+- Exit: peak +64.6%, then early TP per §8 on 2 lower 1-minute highs (737.34, 737.34) after the 737.35 session high. The trigger was thin: both highs were only 1¢ below the high and equal to each other. Still within the rule's wording. The sale locked +62.5% against the +25% stop.
+- Wrong (minor): stop placed 34 s after the fill (now 9 of the last 10 trading days). There were 10-12 s gaps with no stop during the replace and the exit, which the one-close-order rule makes unavoidable.
+
+**Skips (6):** consistent with v13. 07:48 was a 6/6 put, but the delta-converted stop ($11) did not fit the $10 T1 cap, and there was no lower-delta substitution (correct). 07:10 was a no-chase skip (correct). 09:02 was a failed range breakout (correct). The 10:15 put watch never got a valid close (correct).
+
+**Pattern / flags (not rule changes):** the T1 streak cap again blocked a valid 6/6 structure (07:48). The win resets the loss streak to 0, so full tiers apply on 12-29. The early TP fired on equal 1-minute highs only 1¢ under the session high. Watch whether this trigger cuts winners short. One case is not evidence.
+
+**Shadow pairs (Section 11):** none (retired in v11).
+
+**Rule change by the review:** none. One trade, process correct; the only misses (stop delay, short unprotected gaps) are execution, not a rule.
