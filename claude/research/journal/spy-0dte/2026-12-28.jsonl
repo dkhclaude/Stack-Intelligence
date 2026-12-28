@@ -1,0 +1,4 @@
+{"event":"skip","time_pt":"06:45","side":"put","reason":"SMH not confirming; volume 1.33x < 1.5x; risk > T1 cap"}
+{"event":"skip","time_pt":"06:53","side":"call","reason":"score 3, stop risk > T1 cap ($10); breakout failed"}
+{"event":"skip","time_pt":"07:10","side":"call","reason":"no-chase: $0.64 past trigger close > $0.60; stop > T1 cap"}
+{"event":"skip","time_pt":"07:48","side":"put","setup":"PDL/VWAP breakdown, 15:45Z close 736.269 on 53.7k (2.3x); QQQ/SMH new lows","score":6,"tier":"T4 capped T1 (streak 3)","contract":"SPY 734P 0DTE ask 0.36 delta 0.232","entry_underlying":735.92,"stop_underlying":736.37,"risk_per_contract":11.0,"max_risk":10,"reason":"0 contracts: delta-converted stop ($11) does not fit T1 $10; delta not dropped per rules"}
