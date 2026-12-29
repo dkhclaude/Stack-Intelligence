@@ -835,3 +835,22 @@ Robinhood cross-check (759470560): 1 round trip, all 4 orders agent-initiated. P
 **Shadow pairs (Section 11):** none (retired in v11).
 
 **Rule change by the review:** none. One trade, process correct; the only misses (stop delay, short unprotected gaps) are execution, not a rule.
+
+## 2026-12-29 — 1 trade, +$5 — playbook v13 (day 4)
+
+Robinhood cross-check (759470560): 1 round trip, all 6 orders agent-initiated. P&L history: +$5. This matches the journal. Flat, no open orders. Account ~$1,099.59 (journal).
+- 735P: a 2x buy limit 0.28 at 15:14:43Z was cancelled unfilled at 15:15:12Z. Then a 1x buy limit 0.28 at 15:15:49.9Z filled at 0.23 at 15:15:50.1Z. Stop 0.04 at 15:17:20.8Z (31 s). Replaced with 0.21 at 15:54:41Z (11 s gap), then 0.23 at 15:58:54Z (12 s gap). That stop was cancelled at 16:04:40Z, and a sell limit 0.28 at 16:04:52.9Z filled at 0.28 (12 s with no stop).
+
+**Trade 1: SPY 735P, 1x, 0.23 → 0.28, +$5. Grade A− (correct process, small win).**
+- Score 5/6 (trend, structure, key_level, volume, time; no breadth) → T3 ($25). The loss streak was 0, so the full tier applied. Structural stop SPY 737.86, delta-converted to 0.04, risk $19, 1 contract. Correct. The first 2x order would have risked $38, over the T3 cap. It was cancelled before any fill and corrected to 1x. Good catch, but sizing should be right before the first order goes in.
+- Ladder: peak 0.285 (+24%) → stop to entry −10% = 0.21. Peak 0.315 (+37%) → breakeven 0.23. Both correct per §8, with cancel-confirm-replace.
+- Exit: peak 0.325 (+41%), then the mark gave back 25% of the gain within 3 minutes. That is the §8 early TP, and the sale at 0.28 locked +22% against the breakeven stop. Correct.
+- Wrong (minor): the 1x entry limit was 0.28, 5¢ above the 0.23 fill. It filled well, but the limit is loose for a $0.23 contract. The stop went in 31 s after the fill (10 of the last 11 trading days). There were 11-12 s gaps with no stop during each replace and the exit; the one-close-order rule makes these unavoidable.
+
+**Skips (13):** consistent with v13. The 09:11 and 10:02 put triggers fell between strikes: 735P delta 0.29-0.31, 734P delta 0.15, both outside the §6 0.18-0.25 band. The skips were correct. Neither trigger followed through (10:02 bounced to 736.16). The 09:04 skip (score 4, delta) and the chop/volume skips were also correct. No entries after 10:15 PT; flat.
+
+**Pattern / flags (not rule changes):** the delta band blocked 2 triggers today, and both would have been small or losing. So far there is no evidence for widening it. The early TP on giveback again took a modest gain (+22%) from a +41% peak. Keep tracking whether early TPs cut winners short (12-28 and 12-29 so far).
+
+**Shadow pairs (Section 11):** none (retired in v11).
+
+**Rule change by the review:** none. One trade, process correct; the misses (2x order over cap, cancelled before any fill; 31 s stop delay; loose entry limit) are execution, not a rule.
