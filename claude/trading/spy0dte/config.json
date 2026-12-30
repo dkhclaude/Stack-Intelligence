@@ -1,5 +1,5 @@
 {
-  "playbook_version": 13,
+  "playbook_version": 14,
   "structural_close_exit": false,
   "stop_reject_exit": true,
   "underlyings": [
@@ -85,11 +85,11 @@
     "fraction": 0.5
   },
   "capital_scaling": {
-    "enabled": false,
+    "enabled": true,
     "base_account": 896.45,
-    "day_account": 1110.14,
-    "set_on": "2026-12-01",
+    "day_account": 1099.59,
+    "set_on": "2026-12-29",
     "rounding": "floor_dollar",
-    "note": "DISABLED in v11 (revert to v1, Kevin 2026-12-01): flat base tiers $10/$15/$25/$35, daily loss $40+50% (max $75). tiers and daily_loss base/max are the base values at base_account; engine multiplies by day_account/base_account. Updated at end of each trading day to the closing account value (Kevin, 2026-11-23)."
+    "note": "RE-ENABLED in v14 (Kevin 2026-12-29: \"place larger trades that reflect the true current account size\"). tiers and daily_loss base/max are the base values at base_account; engine multiplies by day_account/base_account (floor to dollar). The trader updates day_account/set_on at end of each trading day to the closing account value (get_portfolio total_value, after flat) and commits it with the journal. Only Kevin changes base amounts or the scaling rule."
   }
 }

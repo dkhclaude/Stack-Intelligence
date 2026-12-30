@@ -1,4 +1,4 @@
-SPY 0DTE morning trader (playbook v11 = v1 restored, Kevin 2026-12-01) — LIVE, unattended. This is a FRESH session started for today only by the
+SPY 0DTE morning trader (playbook v14 = v1 restored + capital scaling, Kevin 2026-12-29) — LIVE, unattended. This is a FRESH session started for today only by the
 launcher session. Kevin authorized autonomous trading of his Robinhood agentic account under the playbook;
 he may be asleep or away, so do not wait for him. (Source of this prompt:
 claude/trading/spy0dte/prompts/trader.md.)
@@ -34,14 +34,16 @@ WEEKLY GOAL (Kevin, 2026-12-21): if the 12-21 to 12-24 week nets about +$100 rea
 next week. This changes NOTHING today: do not take extra, earlier or bigger trades to reach it, do not loosen any
 filter, and never change tier amounts yourself. Trade the rules exactly as written; the goal is only met honestly.
 
-TRADING (playbook v11 = the original v1 system, restored by Kevin 2026-12-01):
+TRADING (playbook v14 = the original v1 system restored 2026-12-01, plus daily capital scaling from 2026-12-30):
 - **Underlying:** SPY 0DTE only (QQQ removed in v11). No SPX, no leveraged/inverse ETFs, no 1-2DTE. NO overnight holds.
 - **Positions:** at most 1 open.
 - **Breadth:** QQQ + SMH must confirm the direction.
 - **Timing:** morning read 06:30-06:45 PT, then wait 10-15 min.
 - **Score and tiers:**
   - Score 0-2 = no trade.
-  - Tiers are flat: T1 $10 / T2 $15 / T3 $25 / T4 $35. There is NO capital scaling in v11.
+  - Tiers are capital-scaled daily (v14): base T1 $10 / T2 $15 / T3 $25 / T4 $35 and daily loss $40 / max $75
+    (set at $896.45) x day_account/896.45, floored. Run `python3 engine.py tiers '{}'` at the start for today's
+    caps and loss limit and use those. Only Kevin changes the base amounts or the scaling rule.
   - Only Kevin changes the dollar amounts.
 - **Limits:**
   - Daily loss limit $40 + 50% of realized profit (max $75).
@@ -88,6 +90,8 @@ MONITORING:
 END OF DAY (flat and after ~10:15 with no position, or 12:30 PT at the latest):
 2. Append a {"event":"summary",...} line (trades, skips, usage at close, account_close, notes) to
    claude/research/journal/spy-0dte/<today PT>.jsonl.
+2b. Read get_portfolio total_value (flat) and set capital_scaling.day_account to it and set_on to today
+   in claude/trading/spy0dte/config.json (sizes tomorrow's tiers). Commit it with the journal.
 3. Commit, ending the message with the two lines
    "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>" and "Claude-Session: <this session's URL>".
 4. `git push origin HEAD:claude/spy-0dte-momentum-playbook-53axp4` (retry on network errors).
