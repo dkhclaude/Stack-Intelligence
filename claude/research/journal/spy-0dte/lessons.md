@@ -854,3 +854,38 @@ Robinhood cross-check (759470560): 1 round trip, all 6 orders agent-initiated. P
 **Shadow pairs (Section 11):** none (retired in v11).
 
 **Rule change by the review:** none. One trade, process correct; the misses (2x order over cap, cancelled before any fill; 31 s stop delay; loose entry limit) are execution, not a rule.
+
+## 2026-12-30 — 3 trades, +$4 — playbook v14 (day 1; capital-scaled tiers $12/$18/$30/$42)
+
+Robinhood cross-check (759470560): 3 round trips, all 9 orders agent-initiated. P&L history: +$46, −$9, −$33 = +$4. This matches the journal. Flat, no open orders. day_account 1103.27 is set in config.json.
+- 733P: buy 1 @ 0.31 (limit 0.32) at 15:31:14.6Z. Stop 0.10 at 15:31:43.5Z (29 s). Replaced with 0.28 at 15:34:03Z (12 s gap), then 0.78 at 15:37:08.9Z (12 s gap). Stop filled at 0.77 at 15:38:40Z.
+- 730P: buy 3 @ 0.32 at 16:13:36Z. Stop 0.21 at 16:14:11.5Z (35 s). Replaced with 0.29 at 16:25:55Z (12 s gap). Stop filled at 0.29 at 16:35:52Z.
+- 729P: buy 3 @ 0.29 at 16:49:16.9Z. Stop 0.18 at 16:50:26.1Z (**69 s**). Stop filled at 0.18 at 16:52:03Z.
+
+**Trade 1: SPY 733P, 1x, 0.31 → 0.77, +$46. Grade B+ (good process with one sizing miss, good outcome).**
+- Score 6/6 → T4 $42. The trigger was a close below the LOD on 1.2x the 1.5x volume bar, with QQQ/SMH confirming. Structural stop SPY 736.05, delta 0.214 → 0.10, risk $21/contract. Correct.
+- Ladder: peak +34% → entry −10% (0.28). Peak +237% → trail 75% of peak (0.78). Correct per §8, with cancel-confirm-replace.
+- Wrong: **undersized**. floor($42 / $21) = 2 contracts, but only 1 was bought. With 2 contracts the trade would have made about +$92 (§8 half at +50% plus the trail). The engine's contract count must be used as given.
+- Exit: the 25%-giveback early TP (≈0.86) could not fire between 1-minute checks. The mark went from 1.045 to the 0.78 trail within ~1 minute, so the trail stop did its job.
+
+**Trade 2: SPY 730P, 3x, 0.32 → 0.29, −$9. Grade A− (correct process, small loss).**
+- Score 6/6 → T4. This was a re-break of the LOD on volume (16:09-16:10 bars) with QQQ at new lows. The 16:08 skip (no breadth) just before it was correct. Stop SPY 733.05, delta 0.194 → 0.21, risk $11/contract × 3 = $33 ≤ $42. Correct.
+- Ladder: peak +20.3% → 0.29 (entry −10%). Correct. The peak reached +26.6% (short of +35% breakeven and +50% half-sell), then the stop filled. The rule worked as designed.
+- Wrong (minor): 35 s stop delay.
+
+**Trade 3: SPY 729P, 3x, 0.29 → 0.18, −$33. Grade C+ (process gaps, loss).**
+- Score logged 6/6 → T4. Risk $11/contract × 3 = $33, a valid size for $42. The stop was at SPY 731.92, above the 16:44 high.
+- Wrong: (a) **69 s with no stop** after the fill, the worst this month. (b) The journal has no trigger bar, volume multiple or entry_underlying, so no-chase (≤ $0.60) and the volume factor cannot be verified. The 08:44 skip, 5 minutes earlier, was for volume under 1.5x at the same level. (c) This was the third breakdown short of the session, and SPY reclaimed the trigger within 2 minutes.
+- Lesson: log the trigger bar, volume multiple and entry_underlying for every fill, as trades 1 and 2 did.
+
+**Skips:** 16:08 (breadth not confirming) and 16:44 (volume 1.2x) were correct. The 17:50 T1 setup that retested above the trigger before entry was a correct no-chase skip. Entry cutoff was respected and the session was flat.
+
+**Pattern / flags (not rule changes):**
+- Today the first breakdown of the trend leg won and the later re-breaks of new lows lost (−$9, −$33). This is one day of evidence; watch whether third-or-later same-direction entries underperform.
+- Stop delay: 29/35/69 s (now 11 of the last 12 trading days).
+- Undersizing on trade 1 cost about $46 of edge.
+- 2 straight losses: **the T1 cap ($12 scaled) applies to the next trade on 12-31.**
+
+**Shadow pairs (Section 11):** none (retired in v11).
+
+**Rule change by the review:** none. Today's misses (undersizing, stop delay, missing trigger log) are execution of existing rules. The re-entry pattern rests on one day only, so it is not enough evidence.
