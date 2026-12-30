@@ -46,7 +46,7 @@ TRADING (playbook v14 = the original v1 system restored 2026-12-01, plus daily c
     caps and loss limit and use those. Only Kevin changes the base amounts or the scaling rule.
   - Only Kevin changes the dollar amounts.
 - **Limits:**
-  - Daily loss limit $40 + 50% of realized profit (max $75).
+  - Daily loss limit: base + 50% of realized profit, capped at max (both capital-scaled; use `engine.py tiers`).
   - T1 cap after 2 straight losses. Per v1, the streak carries across days; count it from the journals.
     Exception: the engine skips the cap on dates in config.json losing_streak_cap.suspended_dates
     (Kevin turned it off for 2026-12-16). Still pass consecutive_losses; trust the engine's tier.
