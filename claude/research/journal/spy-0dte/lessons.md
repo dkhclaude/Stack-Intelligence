@@ -889,3 +889,32 @@ Robinhood cross-check (759470560): 3 round trips, all 9 orders agent-initiated. 
 **Shadow pairs (Section 11):** none (retired in v11).
 
 **Rule change by the review:** none. Today's misses (undersizing, stop delay, missing trigger log) are execution of existing rules. The re-entry pattern rests on one day only, so it is not enough evidence.
+
+## 2026-12-31 — 2 trades, +$45 — playbook v14 (day 2; tiers $12/$18/$30/$43)
+
+Robinhood cross-check (759470560): 2 round trips, all 8 orders agent-initiated. P&L history: +$23, +$22 = +$45. This matches the journal. Flat, no open orders. day_account 1148.13 is set in config.json.
+- 719P: buy 1 @ 0.48 (limit 0.50) at 16:06:58.2Z. Stop 0.39 at 16:07:32.3Z (34 s). Replaced with 0.43 at 16:14:25Z (10 s gap), then 0.72 at 16:30:05.7Z (11 s gap). Stop filled at 0.71 at 16:30:54.8Z.
+- 717P: buy 2 @ 0.40 at 17:39:25.6Z. Stop 0.27 at 17:39:52.8Z (27 s). Replaced with 0.40 at 17:43:02.8Z (10 s gap). That stop was cancelled at 17:45:48.6Z, and a sell limit 0.50 filled 2 @ 0.51 at 17:45:59.4Z (11 s with no stop).
+
+**Trade 1: SPY 719P, 1x, 0.48 → 0.71, +$23. Grade B+ (good entry and sizing, ladder gap, good outcome).**
+- Score 6/6 (trend, structure, key_level, breadth, volume, time), capped at T1 $12 by the 2-loss rule. Correct. The trigger was a 1-minute close below the low on ~3.5x volume, with QQQ and SMH at new lows. Structural stop SPY 723.10 (above the 16:04 lower high), delta 0.20 → 0.39, risk $9, 1 contract. Correct. The 07:41 skip (0 contracts at T1, $0.59 past the trigger) was also correct.
+- Ladder: peak +22% → entry −10% (0.43). Correct. Peak +101% → trail 75% of peak (0.72). Correct.
+- Wrong: no stop move is logged between 08:14 and 08:30 PT. If the mark passed +35%, +50% and +80% in that window, the breakeven, lock +25% (0.60) and lock +40% (0.67) steps were missed. The +100% trail made it harmless today. Not verified against minute bars. The 25%-giveback early TP (≈0.84) again could not fire before the trail filled within about a minute (same as 12-30 trade 1).
+
+**Trade 2: SPY 717P, 2x, 0.40 → 0.51, +$22. Grade A− (correct process, small win).**
+- Score 5/6 (no time factor) → T3 $30. The trigger was a close below the 720.095 session low on 1.8x volume, with QQQ and SMH confirming. The first order was blocked by the permission classifier. After Kevin approved, entry came at 17:39Z with SPY 719.70, $0.375 past the trigger close (within the $0.60 no-chase). Stop SPY 720.30 → 0.27, risk $13 × 2 = $26 ≤ $30. Correct. It was re-sized at the new fill price (2 contracts, not the earlier 4).
+- Ladder: peak +46% → breakeven (0.40). Correct. +50% (half sale) was not reached.
+- Exit: the option gave back 25% of its peak gain within 3 minutes (0.585 → 0.525), so the §8 early TP sold at 0.51. Correct.
+- Wrong (minor): 27 s stop delay; 10-11 s unprotected gaps during the replace and the exit.
+
+**Skips (5):** 07:41 (T1 size 0, chase), 17:16 (QQQ not confirming), 17:22 (breakdown reversed before the order), 17:31 (key_level not met, poor reward-to-risk) and the 17:46-18:15 flat checks. All consistent with v14. Entry cutoff respected; flat.
+
+**Pattern / flags (not rule changes):**
+- The 2-loss T1 cap held trade 1 to 1 contract on a +101% runner (a full T4 would have been 4 contracts, about +$92). That rule is Kevin's; noted only.
+- Early TP vs. trail: on fast moves (12-30 trade 1, 12-31 trade 1) the trail filled before the giveback check could act. On slow fades (12-29, 12-31 trade 2) the giveback TP worked. No change needed.
+- Today the later breakdown entry won (trade 2), which weakens yesterday's flag that later same-direction entries underperform.
+- Stop delay: 34/27 s (now 12 of the last 13 trading days).
+
+**Shadow pairs (Section 11):** none (retired in v11).
+
+**Rule change by the review:** none. Both trades followed v14. The ladder-logging gap and stop delay are execution, not a rule.
