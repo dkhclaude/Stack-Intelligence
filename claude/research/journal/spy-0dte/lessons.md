@@ -918,3 +918,7 @@ Robinhood cross-check (759470560): 2 round trips, all 8 orders agent-initiated. 
 **Shadow pairs (Section 11):** none (retired in v11).
 
 **Rule change by the review:** none. Both trades followed v14. The ladder-logging gap and stop delay are execution, not a rule.
+
+## 2027-01-01 (Fri) — daily review
+
+no trading (holiday/closed): New Year's Day. No trades, no shadow pairs, no rule change (v14 stands). Next session Mon 2027-01-04.
